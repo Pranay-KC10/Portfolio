@@ -1220,6 +1220,16 @@ ul {
     color: var(--text-secondary);
 }
 
+.contact-item a {
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    cursor: pointer;
+}
+
+.contact-item a:hover {
+    color: var(--accent-primary);
+}
+
 .contact-form {
     background: var(--bg-card);
     padding: var(--space-xl);
