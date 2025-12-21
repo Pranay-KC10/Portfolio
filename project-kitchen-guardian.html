@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kitchen Guardian AI - Real-time computer vision system for kitchen safety monitoring. By Pranay KC.">
+    <meta name="author" content="Pranay KC">
+
+    <title>Kitchen Guardian AI | Pranay KC</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Pranay KC</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+                <li><a href="index.html#experience" class="nav-link">Experience</a></li>
+                <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+                <li><a href="index.html#hobbies" class="nav-link">Hobbies</a></li>
+                <li><a href="resume.html" class="nav-link">Resume</a></li>
+                <li><a href="index.html#contact" class="nav-link nav-cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Page -->
+    <main class="project-page">
+        <div class="section">
+            <div class="container">
+                <!-- Back Link -->
+                <a href="index.html#projects" class="project-back">
+                    <i class="bi bi-arrow-left"></i> Back to Projects
+                </a>
+
+                <!-- Project Hero -->
+                <div class="project-hero">
+                    <div class="project-tags" style="justify-content: center; margin-bottom: var(--space-lg);">
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">AI/ML</span>
+                        <span class="tag">Python</span>
+                    </div>
+                    <h1>Kitchen Guardian AI</h1>
+                    <p class="project-meta">
+                        <span><i class="bi bi-calendar3"></i> 2025</span>
+                        <span><i class="bi bi-building"></i> Independent Project</span>
+                    </p>
+                </div>
+
+                <!-- Project Gallery -->
+                <div class="project-gallery">
+                    <img src="assets/images/projects/kitchen-guardian.png" alt="Kitchen Guardian AI Object Detection Demo">
+                </div>
+
+                <!-- Project Actions -->
+                <div class="project-actions">
+                    <a href="https://github.com/Pranay-KC10" target="_blank" class="btn btn-secondary">
+                        <i class="bi bi-github"></i> View on GitHub
+                    </a>
+                </div>
+
+                <!-- Project Body -->
+                <div class="project-body">
+                    <h2>Overview</h2>
+                    <p>
+                        Kitchen Guardian AI is a real-time computer vision system designed for kitchen safety monitoring. Using object detection algorithms, the system identifies potential hazards, tracks activity, and monitors cooking environments to prevent accidents.
+                    </p>
+                    <p>
+                        The project demonstrates the application of modern deep learning techniques to practical safety problems, combining object detection with real-time video processing.
+                    </p>
+
+                    <h2>Features</h2>
+                    <ul>
+                        <li><strong>Real-time Object Detection:</strong> Identifies people, cooking equipment, and potential hazards in the video feed</li>
+                        <li><strong>Activity Monitoring:</strong> Tracks movement and activity patterns in the kitchen</li>
+                        <li><strong>Hazard Detection:</strong> Identifies potentially dangerous situations (unattended stove, etc.)</li>
+                        <li><strong>Visual Feedback:</strong> Displays bounding boxes and labels for detected objects</li>
+                    </ul>
+
+                    <h2>Technical Implementation</h2>
+
+                    <h3>Object Detection Model</h3>
+                    <p>
+                        The system uses YOLO (You Only Look Once) for real-time object detection. YOLO's single-pass architecture makes it ideal for real-time applications where latency is critical.
+                    </p>
+
+                    <h3>Video Processing Pipeline</h3>
+                    <ul>
+                        <li>Frame capture from webcam or video stream</li>
+                        <li>Preprocessing and resizing for model input</li>
+                        <li>Inference through detection model</li>
+                        <li>Post-processing and non-maximum suppression</li>
+                        <li>Visualization with bounding boxes and labels</li>
+                    </ul>
+
+                    <h3>Technology Stack</h3>
+                    <ul>
+                        <li><strong>Python:</strong> Core programming language</li>
+                        <li><strong>OpenCV:</strong> Video capture and image processing</li>
+                        <li><strong>YOLO:</strong> Object detection model</li>
+                        <li><strong>NumPy:</strong> Numerical computations</li>
+                    </ul>
+
+                    <h2>Skills Demonstrated</h2>
+                    <div class="project-tech" style="margin-top: var(--space-lg);">
+                        <span>Python</span>
+                        <span>OpenCV</span>
+                        <span>YOLO</span>
+                        <span>Computer Vision</span>
+                        <span>Deep Learning</span>
+                        <span>Real-time Processing</span>
+                        <span>NumPy</span>
+                    </div>
+
+                    <h2>Future Enhancements</h2>
+                    <ul>
+                        <li>Integration with smart home systems for alerts</li>
+                        <li>Custom model training for kitchen-specific objects</li>
+                        <li>Temporal analysis for detecting prolonged hazardous conditions</li>
+                        <li>Mobile app for remote monitoring</li>
+                    </ul>
+                </div>
+
+                <!-- Related Projects -->
+                <div class="related-projects">
+                    <h2>Other Projects</h2>
+                    <div class="related-grid">
+                        <a href="project-rf-robot.html" class="related-card">
+                            <span class="related-title">RF Coverage Mapping Robot</span>
+                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
+                        </a>
+                        <a href="project-amplifier.html" class="related-card">
+                            <span class="related-title">Stereo Class D Amplifier</span>
+                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
+                        </a>
+                        <a href="project-tracking-camera.html" class="related-card">
+                            <span class="related-title">Object Tracking Camera</span>
+                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">Pranay KC</span>
+                    <p>Embedded Systems & Robotics Engineer</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/Pranay-KC10" target="_blank" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="mailto:pranayrajkc@gmail.com" aria-label="Email">
+                        <i class="bi bi-envelope-fill"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pranay KC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/scripts.js"></script>
+</body>
+</html>

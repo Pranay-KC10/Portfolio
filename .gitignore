@@ -1,0 +1,14 @@
+# Claude Code settings
+.claude/
+
+# Raw image files
+*.HEIC
+*.heic
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo

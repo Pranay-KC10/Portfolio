@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pranay KC - Embedded Systems & Robotics Engineer. Portfolio showcasing projects in robotics, control systems, and computer architecture.">
+    <meta name="author" content="Pranay KC">
+    <meta name="keywords" content="Embedded Systems, Robotics, Control Systems, Electrical Engineering, NJIT, Portfolio">
+
+    <title>Pranay KC | Embedded Systems & Robotics Engineer</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">Pranay KC</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#research" class="nav-link">Research</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#hobbies" class="nav-link">Hobbies</a></li>
+                <li><a href="resume.html" class="nav-link">Resume</a></li>
+                <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-greeting">Hello, I'm</p>
+                <h1 class="hero-name">Pranay KC</h1>
+                <p class="hero-title">Robotics & Controls Engineer</p>
+                <p class="hero-subtitle">Building intelligent hardware systems through controls, embedded design, and computer architecture</p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+                <div class="hero-social">
+                    <a href="https://github.com/Pranay-KC10" target="_blank" rel="noopener" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank" rel="noopener" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="mailto:pranayrajkc@gmail.com" aria-label="Email">
+                        <i class="bi bi-envelope-fill"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <img src="assets/images/profile.jpg" alt="Pranay KC" loading="eager">
+                </div>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to about section">
+            <i class="bi bi-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-lead">
+                        I'm an Electrical Engineering student at <strong>New Jersey Institute of Technology</strong> with a minor in Computer Engineering, passionate about building systems that bridge hardware and software.
+                    </p>
+                    <p>
+                        My work spans <strong>embedded systems</strong>, <strong>control theory</strong>, and <strong>robotics</strong> - from designing custom PCBs and programming microcontrollers to implementing Kalman filters and PID controllers for autonomous systems.
+                    </p>
+                    <p>
+                        Currently, I'm researching <strong>multi-agent robotic systems</strong> and power-aware coordination algorithms. I've also contributed to ionospheric research, developing data pipelines that helped identify rare atmospheric phenomena.
+                    </p>
+                    <p>
+                        Beyond engineering, I serve as Event Coordinator for IEEE at NJIT and founded the Nepal Student Association. When I'm not building robots, you'll find me hiking trails, playing badminton, or creating expressive pencil sketches.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">A selection of my work in embedded systems, robotics, and hardware design</p>
+
+            <div class="projects-grid">
+                <!-- RF Coverage Mapping Robot -->
+                <article class="project-card featured">
+                    <a href="project-rf-robot.html" class="card-link" aria-label="View RF Robot project details"></a>
+                    <div class="project-image">
+                        <img src="assets/images/projects/rf-robot.jpg" alt="RF Coverage Mapping Robot" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="project-rf-robot.html" class="btn btn-small">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag">Robotics</span>
+                            <span class="tag">RF Engineering</span>
+                            <span class="tag">Controls</span>
+                        </div>
+                        <h3 class="project-title">Low-Cost Mobile RF Coverage Mapping Robot</h3>
+                        <p class="project-description">
+                            Autonomous self-balancing two-wheel robot that maps wireless signal strength using a custom 2.4 GHz PIFA antenna. Features Kalman-filtered sensor fusion and gradient-based path optimization.
+                        </p>
+                        <div class="project-tech">
+                            <span>ESP32</span>
+                            <span>IMU</span>
+                            <span>PID Control</span>
+                            <span>PIFA Antenna</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="project-rf-robot.html" class="project-link">
+                                Learn More <i class="bi bi-arrow-right"></i>
+                            </a>
+                            <a href="assets/docs/rf-robot-poster.pdf" target="_blank" class="project-link">
+                                View Poster <i class="bi bi-file-pdf"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Class D Amplifier -->
+                <article class="project-card">
+                    <a href="project-amplifier.html" class="card-link" aria-label="View Class D Amplifier project details"></a>
+                    <div class="project-image">
+                        <img src="assets/images/projects/class-d-amp.png" alt="Stereo Class D Amplifier PCB" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="project-amplifier.html" class="btn btn-small">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag">PCB Design</span>
+                            <span class="tag">Analog</span>
+                        </div>
+                        <h3 class="project-title">Stereo Class D Power Amplifier</h3>
+                        <p class="project-description">
+                            Custom-designed PCB for a high-efficiency stereo Class D audio amplifier. Features PWM-based switching topology with LC output filtering for clean audio reproduction.
+                        </p>
+                        <div class="project-tech">
+                            <span>KiCad</span>
+                            <span>PWM</span>
+                            <span>LC Filter</span>
+                            <span>SMD</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="project-amplifier.html" class="project-link">
+                                Learn More <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Kitchen Guardian AI -->
+                <article class="project-card">
+                    <a href="project-kitchen-guardian.html" class="card-link" aria-label="View Kitchen Guardian AI project details"></a>
+                    <div class="project-image">
+                        <img src="assets/images/projects/kitchen-guardian.png" alt="Kitchen Guardian AI Object Detection" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="project-kitchen-guardian.html" class="btn btn-small">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag">Computer Vision</span>
+                            <span class="tag">AI/ML</span>
+                        </div>
+                        <h3 class="project-title">Kitchen Guardian AI</h3>
+                        <p class="project-description">
+                            Real-time computer vision system for kitchen safety monitoring. Uses object detection to identify potential hazards and track activity in cooking environments.
+                        </p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>OpenCV</span>
+                            <span>YOLO</span>
+                            <span>Real-time</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="project-kitchen-guardian.html" class="project-link">
+                                Learn More <i class="bi bi-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/Pranay-KC10" target="_blank" class="project-link">
+                                GitHub <i class="bi bi-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Object Tracking Camera -->
+                <article class="project-card">
+                    <a href="project-tracking-camera.html" class="card-link" aria-label="View Object Tracking Camera project details"></a>
+                    <div class="project-image">
+                        <img src="assets/images/projects/object-tracking-demo.gif" alt="Object Tracking Camera System" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="project-tracking-camera.html" class="btn btn-small">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag">Raspberry Pi</span>
+                            <span class="tag">Computer Vision</span>
+                        </div>
+                        <h3 class="project-title">Object Tracking Camera System</h3>
+                        <p class="project-description">
+                            Two-axis pan-tilt camera platform using Raspberry Pi 5 for real-time object detection and tracking. Servo actuation enables automatic camera reorientation toward moving targets.
+                        </p>
+                        <div class="project-tech">
+                            <span>Raspberry Pi 5</span>
+                            <span>OpenCV</span>
+                            <span>PWM</span>
+                            <span>IMX708</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="project-tracking-camera.html" class="project-link">
+                                Learn More <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="projects-cta">
+                <a href="https://github.com/Pranay-KC10" target="_blank" class="btn btn-secondary">
+                    <i class="bi bi-github"></i> View All on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section experience" id="experience">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            <p class="section-subtitle">Research, teaching, and leadership roles</p>
+
+            <div class="timeline">
+                <!-- Research Assistant - MIE -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Undergraduate Research Assistant</h3>
+                            <span class="timeline-company">NJIT, Dept. of Mechanical and Industrial Engineering</span>
+                        </div>
+                        <span class="timeline-date">May 2025 - Present</span>
+                        <ul class="timeline-details">
+                            <li>Implementing centralized coordination algorithms for power-aware resource distribution across swarm robotic agents using C</li>
+                            <li>Developing simulation models to evaluate multi-agent network performance under dynamic power constraints</li>
+                            <li>Applied optimization and machine learning techniques to improve task distribution efficiency</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Physics Tutor -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Physics Tutor</h3>
+                            <span class="timeline-company">NJIT, Dept. of Physics</span>
+                        </div>
+                        <span class="timeline-date">Sep 2024 - Present</span>
+                        <ul class="timeline-details">
+                            <li>Tutor 150+ undergraduate students in algebra- and calculus-based physics</li>
+                            <li>Lead one-on-one and group sessions focused on problem-solving strategies</li>
+                            <li>Topics include mechanics, electricity, and magnetism</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CSTR Researcher -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Undergraduate Researcher</h3>
+                            <span class="timeline-company">NJIT, Center for Solar-Terrestrial Research</span>
+                        </div>
+                        <span class="timeline-date">May 2024 - Aug 2025</span>
+                        <ul class="timeline-details">
+                            <li>Built Python-based data pipelines analyzing 3,000+ ionospheric data files spanning 6 years</li>
+                            <li>Designed event-detection algorithms identifying 12+ STEVE atmospheric events</li>
+                            <li>Cross-validated detections against 300+ satellite imagery samples</li>
+                        </ul>
+                        <div class="timeline-highlight">
+                            <i class="bi bi-award"></i>
+                            <span>Accepted Poster at American Geophysical Union (AGU) 2027</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IEEE -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Event Coordinator / Secretary</h3>
+                            <span class="timeline-company">IEEE & IEEE-APS at NJIT</span>
+                        </div>
+                        <span class="timeline-date">Sep 2025 - Present</span>
+                        <ul class="timeline-details">
+                            <li>Coordinate 30+ technical workshops, networking events, and multi-club collaborations</li>
+                            <li>Manage logistics and communication within IEEE and IEEE-APS chapters</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- NEPSA -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Founder & President</h3>
+                            <span class="timeline-company">Nepal Student Association (NEPSA)</span>
+                        </div>
+                        <span class="timeline-date">Sep 2024 - May 2025</span>
+                        <ul class="timeline-details">
+                            <li>Founded and led the association representing Nepali students at NJIT</li>
+                            <li>Organized 3+ cultural events with 40+ attendees</li>
+                            <li>Coordinated 5+ collaborative events with other student organizations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section class="section research" id="research">
+        <div class="container">
+            <h2 class="section-title">Research</h2>
+            <p class="section-subtitle">Academic research in robotics and atmospheric science</p>
+
+            <div class="projects-grid">
+                <!-- Swarm Robotics Research -->
+                <article class="project-card card-light">
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag">Multi-Agent Systems</span>
+                            <span class="tag">Robotics</span>
+                            <span class="tag">Optimization</span>
+                        </div>
+                        <h3 class="project-title">Power-Aware Multi-Agent Coordination</h3>
+                        <p class="project-description">
+                            Developing centralized coordination algorithms for power-aware resource distribution across swarm robotic agents. The research focuses on optimizing task allocation under dynamic power constraints in multi-robot systems.
+                        </p>
+                        <div class="project-tech">
+                            <span>C</span>
+                            <span>Simulation</span>
+                            <span>Optimization</span>
+                            <span>Machine Learning</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: var(--space-md);">
+                            <i class="bi bi-building"></i> NJIT, Dept. of Mechanical and Industrial Engineering
+                        </p>
+                    </div>
+                </article>
+
+                <!-- STEVE Research -->
+                <article class="project-card card-light">
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag">Data Science</span>
+                            <span class="tag">Atmospheric Physics</span>
+                            <span class="tag">Python</span>
+                        </div>
+                        <h3 class="project-title">STEVE Atmospheric Phenomenon Detection</h3>
+                        <p class="project-description">
+                            Built Python-based data pipelines to analyze 6 years of ionospheric data (3,000+ files) from the Center for Solar-Terrestrial Research. Designed event-detection algorithms that successfully identified 12+ STEVE (Strong Thermal Emission Velocity Enhancement) atmospheric events, cross-validated against 300+ satellite imagery samples.
+                        </p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Data Analysis</span>
+                            <span>Signal Processing</span>
+                            <span>Satellite Data</span>
+                        </div>
+                        <div class="timeline-highlight" style="margin-top: var(--space-lg);">
+                            <i class="bi bi-award"></i>
+                            <span>Accepted Poster at American Geophysical Union (AGU) 2027</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: var(--space-md);">
+                            <i class="bi bi-building"></i> NJIT, Center for Solar-Terrestrial Research
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+
+            <div class="skills-grid">
+                <div class="skill-category card-light">
+                    <div class="skill-icon">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <h3>Embedded & Hardware</h3>
+                    <ul class="skill-list">
+                        <li>ESP32</li>
+                        <li>Arduino</li>
+                        <li>Raspberry Pi</li>
+                        <li>IMU Sensors</li>
+                        <li>Motor Drivers</li>
+                        <li>I2C / UART / PWM</li>
+                        <li>PCB Design (KiCad)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category card-light">
+                    <div class="skill-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+                    <h3>Programming</h3>
+                    <ul class="skill-list">
+                        <li>C / C++</li>
+                        <li>Python</li>
+                        <li>MATLAB</li>
+                        <li>Bash</li>
+                        <li>RISC-V Assembly</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category card-light">
+                    <div class="skill-icon">
+                        <i class="bi bi-gear"></i>
+                    </div>
+                    <h3>Robotics & Control</h3>
+                    <ul class="skill-list">
+                        <li>Embedded Control Systems</li>
+                        <li>PID Control</li>
+                        <li>Kalman Filtering</li>
+                        <li>Multi-Agent Systems</li>
+                        <li>Sensor Fusion</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category card-light">
+                    <div class="skill-icon">
+                        <i class="bi bi-tools"></i>
+                    </div>
+                    <h3>Tools & Software</h3>
+                    <ul class="skill-list">
+                        <li>Git / GitHub</li>
+                        <li>SolidWorks</li>
+                        <li>Multisim</li>
+                        <li>LaTeX</li>
+                        <li>WSL / Linux</li>
+                        <li>OpenCV</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section class="section hobbies" id="hobbies">
+        <div class="container">
+            <h2 class="section-title">Beyond Engineering</h2>
+            <p class="section-subtitle">The other side of my creative expression</p>
+
+            <div class="hobbies-grid">
+                <!-- Art -->
+                <div class="hobby-card art-card card-light">
+                    <div class="hobby-header">
+                        <i class="bi bi-pencil"></i>
+                        <h3>Pencil Sketching</h3>
+                    </div>
+                    <p>I explore expressive realism and surrealism through pencil and charcoal. Art helps me see the world differently and brings balance to technical work.</p>
+                    <div class="art-gallery">
+                        <div class="art-piece">
+                            <img src="assets/images/hobbies/sketch-1.jpg" alt="Expressive ink portrait sketch" loading="lazy">
+                        </div>
+                        <div class="art-piece">
+                            <img src="assets/images/hobbies/sketch-2.jpg" alt="Charcoal surrealist portrait" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badminton -->
+                <div class="hobby-card card-light">
+                    <div class="hobby-header">
+                        <i class="bi bi-trophy"></i>
+                        <h3>Badminton</h3>
+                    </div>
+                    <p>Competitive badminton keeps me active and sharp. The fast-paced nature of the game mirrors the quick thinking needed in engineering problem-solving.</p>
+                    <div class="hobby-image">
+                        <img src="assets/images/hobbies/badminton.jpg" alt="Pranay with badminton medal" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Hiking & Biking -->
+                <div class="hobby-card card-light">
+                    <div class="hobby-header">
+                        <i class="bi bi-tree"></i>
+                        <h3>Hiking & Biking</h3>
+                    </div>
+                    <p>There's something about being in nature - the misty forests, the quiet trails - that clears the mind and sparks new ideas. It's where I do my best thinking.</p>
+                    <div class="hobby-gallery">
+                        <div class="hobby-image">
+                            <img src="assets/images/hobbies/hiking-stream.jpg" alt="Hiking by a forest stream" loading="lazy">
+                        </div>
+                        <div class="hobby-image">
+                            <img src="assets/images/hobbies/biking.jpg" alt="Biking in the park" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">Interested in working together or have a question? I'd love to hear from you.</p>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="bi bi-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <a href="mailto:pranayrajkc@gmail.com">pranayrajkc@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Newark, New Jersey</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="bi bi-linkedin"></i>
+                        <div>
+                            <h4>LinkedIn</h4>
+                            <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank">linkedin.com/in/pranay-raj-kc</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="bi bi-github"></i>
+                        <div>
+                            <h4>GitHub</h4>
+                            <a href="https://github.com/Pranay-KC10" target="_blank">github.com/Pranay-KC10</a>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Send Message <i class="bi bi-send"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">Pranay KC</span>
+                    <p>Robotics & Controls Engineer</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/Pranay-KC10" target="_blank" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="mailto:pranayrajkc@gmail.com" aria-label="Email">
+                        <i class="bi bi-envelope-fill"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pranay KC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/scripts.js"></script>
+</body>
+</html>

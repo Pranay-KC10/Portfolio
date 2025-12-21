@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Low-Cost Mobile RF Coverage Mapping Robot - A self-balancing robot using PIFA antenna for wireless signal mapping. By Pranay KC.">
+    <meta name="author" content="Pranay KC">
+
+    <title>RF Coverage Mapping Robot | Pranay KC</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Pranay KC</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+                <li><a href="index.html#experience" class="nav-link">Experience</a></li>
+                <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+                <li><a href="index.html#hobbies" class="nav-link">Hobbies</a></li>
+                <li><a href="resume.html" class="nav-link">Resume</a></li>
+                <li><a href="index.html#contact" class="nav-link nav-cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Page -->
+    <main class="project-page">
+        <div class="section">
+            <div class="container">
+                <!-- Back Link -->
+                <a href="index.html#projects" class="project-back">
+                    <i class="bi bi-arrow-left"></i> Back to Projects
+                </a>
+
+                <!-- Project Hero -->
+                <div class="project-hero">
+                    <div class="project-tags" style="justify-content: center; margin-bottom: var(--space-lg);">
+                        <span class="tag">Robotics</span>
+                        <span class="tag">RF Engineering</span>
+                        <span class="tag">Controls</span>
+                        <span class="tag">Embedded Systems</span>
+                    </div>
+                    <h1>Low-Cost Mobile RF Coverage Mapping Robot</h1>
+                    <p class="project-meta">
+                        <span><i class="bi bi-calendar3"></i> Summer 2025</span>
+                        <span><i class="bi bi-building"></i> IEEE AP-S NJIT Poster Competition</span>
+                    </p>
+                </div>
+
+                <!-- Project Gallery -->
+                <div class="project-gallery">
+                    <img src="assets/images/projects/rf-robot.jpg" alt="RF Coverage Mapping Robot internal components">
+                </div>
+
+                <!-- Project Actions -->
+                <div class="project-actions">
+                    <a href="assets/docs/rf-robot-poster.pdf" target="_blank" class="btn btn-primary">
+                        <i class="bi bi-file-pdf"></i> View Research Poster
+                    </a>
+                    <a href="https://github.com/Pranay-KC10" target="_blank" class="btn btn-secondary">
+                        <i class="bi bi-github"></i> View on GitHub
+                    </a>
+                </div>
+
+                <!-- Project Body -->
+                <div class="project-body">
+                    <h2>Overview</h2>
+                    <p>
+                        This project presents a low-cost mobile robot designed to autonomously map wireless signal coverage using a custom 2.4 GHz Planar Inverted-F Antenna (PIFA). The motivation behind this project stemmed from a curiosity to explore how wireless systems operate in real environments - the idea of building a robot that could visualize signal coverage and map invisible data seemed both challenging and exciting.
+                    </p>
+                    <p>
+                        The robot integrates RF engineering, embedded systems, control theory, and robotics into a single cohesive platform. From designing the hardware and antenna to developing the algorithmic framework for RF heatmap generation and autonomous coverage mapping, this project represents a comprehensive exploration of multiple engineering disciplines.
+                    </p>
+
+                    <h2>Technical Approach</h2>
+
+                    <h3>Hardware Architecture</h3>
+                    <p>The robot is built around the following core components:</p>
+                    <ul>
+                        <li><strong>ESP32-WROOM-32U</strong> - Main microcontroller handling sensor fusion, control algorithms, and wireless communication</li>
+                        <li><strong>MPU-6050</strong> - 6-axis IMU providing accelerometer and gyroscope data for balance control</li>
+                        <li><strong>TB6612FNG</strong> - Dual H-bridge motor driver for DC motor control</li>
+                        <li><strong>DROK Buck Converter</strong> - Power regulation for stable voltage supply</li>
+                        <li><strong>Wheel Encoders</strong> - For odometry and position tracking</li>
+                        <li><strong>Ultrasonic Sensors</strong> - Obstacle detection and avoidance</li>
+                    </ul>
+
+                    <h3>Custom PIFA Antenna Design</h3>
+                    <p>
+                        A key innovation of this project is the custom-designed 2.4 GHz Planar Inverted-F Antenna (PIFA) on FR-4 substrate. The antenna specifications include:
+                    </p>
+                    <ul>
+                        <li>Substrate: FR-4 (εr = 4.4, h = 0.8mm)</li>
+                        <li>Operating Frequency: 2.4 GHz (ISM band)</li>
+                        <li>Return Loss: ≈ -41 dB @ 2.45 GHz</li>
+                        <li>Peak Gain: ≈ 2.82 dBi</li>
+                        <li>Feed: Coax SMA, 50 + j0 Ω impedance</li>
+                    </ul>
+
+                    <h3>Algorithmic Framework</h3>
+
+                    <h4>1. Kalman-based Sensor Fusion</h4>
+                    <p>
+                        The robot fuses data from the IMU and wheel encoders using an Extended Kalman Filter (EKF) to reduce drift and noise from individual sensors, providing smoother state variables for control.
+                    </p>
+
+                    <h4>2. RF Mapping via Coverage Paths</h4>
+                    <p>The system employs two complementary path planning strategies:</p>
+                    <ul>
+                        <li><strong>Lawn-Mower Path with A* Algorithm:</strong> The robot performs systematic scanning using a lawn-mower pattern, working in tandem with A* algorithm to avoid obstacles.</li>
+                        <li><strong>Gradient Descent to Weak-signal Regions:</strong> The system finds the global RSSI minimum and switches to gradient descent. Using central differences and noise smoothing, it estimates the RSSI gradient and performs momentum-based descent to locate areas of weak coverage.</li>
+                    </ul>
+
+                    <h4>3. Self-Balancing Control</h4>
+                    <p>
+                        The two-wheel robot maintains balance using a Kalman-filtered PID controller. The control system processes IMU data in real-time to compute motor outputs that keep the robot upright while navigating.
+                    </p>
+
+                    <h2>Results & Outcomes</h2>
+                    <ul>
+                        <li>Successfully developed a functional prototype capable of autonomous RF coverage mapping</li>
+                        <li>Presented poster at IEEE AP-S NJIT Inauguration and Poster Competition (October 2025)</li>
+                        <li>Demonstrated real-time RSSI heatmap generation and visualization</li>
+                        <li>Validated Kalman filter performance with smooth signal filtering</li>
+                    </ul>
+
+                    <h2>Skills Demonstrated</h2>
+                    <div class="project-tech" style="margin-top: var(--space-lg);">
+                        <span>ESP32</span>
+                        <span>C/C++</span>
+                        <span>PID Control</span>
+                        <span>Kalman Filtering</span>
+                        <span>Antenna Design</span>
+                        <span>PCB Layout</span>
+                        <span>Sensor Fusion</span>
+                        <span>Path Planning</span>
+                        <span>A* Algorithm</span>
+                        <span>Gradient Descent</span>
+                    </div>
+
+                    <h2>Future Work</h2>
+                    <p>
+                        Excited to keep improving this prototype - integrating better control, optimization, and AI-based algorithms. Potential enhancements include:
+                    </p>
+                    <ul>
+                        <li>Machine learning-based signal prediction for faster coverage mapping</li>
+                        <li>Multi-robot coordination for parallel mapping</li>
+                        <li>3D visualization of signal coverage</li>
+                        <li>Integration with building floor plans for indoor mapping</li>
+                    </ul>
+                </div>
+
+                <!-- Related Projects -->
+                <div class="related-projects">
+                    <h2>Other Projects</h2>
+                    <div class="related-grid">
+                        <a href="project-amplifier.html" class="related-card">
+                            <span class="related-title">Stereo Class D Amplifier</span>
+                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
+                        </a>
+                        <a href="project-kitchen-guardian.html" class="related-card">
+                            <span class="related-title">Kitchen Guardian AI</span>
+                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
+                        </a>
+                        <a href="project-tracking-camera.html" class="related-card">
+                            <span class="related-title">Object Tracking Camera</span>
+                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">Pranay KC</span>
+                    <p>Embedded Systems & Robotics Engineer</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/Pranay-KC10" target="_blank" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="mailto:pranayrajkc@gmail.com" aria-label="Email">
+                        <i class="bi bi-envelope-fill"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pranay KC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/scripts.js"></script>
+</body>
+</html>

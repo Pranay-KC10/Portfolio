@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stereo Class D Power Amplifier - Custom PCB design for high-efficiency audio amplification. By Pranay KC.">
+    <meta name="author" content="Pranay KC">
+
+    <title>Stereo Class D Amplifier | Pranay KC</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Pranay KC</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+                <li><a href="index.html#experience" class="nav-link">Experience</a></li>
+                <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+                <li><a href="index.html#hobbies" class="nav-link">Hobbies</a></li>
+                <li><a href="resume.html" class="nav-link">Resume</a></li>
+                <li><a href="index.html#contact" class="nav-link nav-cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Page -->
+    <main class="project-page">
+        <div class="section">
+            <div class="container">
+                <!-- Back Link -->
+                <a href="index.html#projects" class="project-back">
+                    <i class="bi bi-arrow-left"></i> Back to Projects
+                </a>
+
+                <!-- Project Hero -->
+                <div class="project-hero">
+                    <div class="project-tags" style="justify-content: center; margin-bottom: var(--space-lg);">
+                        <span class="tag">PCB Design</span>
+                        <span class="tag">Analog Electronics</span>
+                        <span class="tag">Audio</span>
+                    </div>
+                    <h1>Stereo Class D Power Amplifier</h1>
+                    <p class="project-meta">
+                        <span><i class="bi bi-calendar3"></i> Fall 2025</span>
+                        <span><i class="bi bi-building"></i> ECE371 Course Project</span>
+                    </p>
+                </div>
+
+                <!-- Project Gallery -->
+                <div class="project-gallery">
+                    <img src="assets/images/projects/class-d-amp.png" alt="Class D Amplifier PCB Layout">
+                </div>
+
+                <!-- Demo Video -->
+                <div style="max-width: 600px; margin: 0 auto var(--space-2xl);">
+                    <video controls style="width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+                        <source src="assets/images/projects/class-d-amp-demo.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: var(--space-sm);">Working demo of the amplifier</p>
+                </div>
+
+                <!-- Project Actions -->
+                <div class="project-actions">
+                </div>
+
+                <!-- Project Body -->
+                <div class="project-body">
+                    <h2>Overview</h2>
+                    <p>
+                        This project involves the design and implementation of a high-efficiency stereo Class D audio power amplifier. Class D amplifiers use pulse-width modulation (PWM) switching to achieve efficiencies of 90%+ compared to traditional Class AB amplifiers, making them ideal for portable and high-power applications.
+                    </p>
+                    <p>
+                        Working with teammates in ECE371, we designed the complete analog signal chain from input to speaker output, including the PCB layout using KiCad.
+                    </p>
+
+                    <h2>Technical Specifications</h2>
+                    <ul>
+                        <li><strong>Topology:</strong> Full-bridge (H-bridge) Class D</li>
+                        <li><strong>Channels:</strong> Stereo (2 channels)</li>
+                        <li><strong>Modulation:</strong> PWM-based switching</li>
+                        <li><strong>Output Filter:</strong> LC low-pass filter for signal reconstruction</li>
+                        <li><strong>PCB:</strong> Custom 2-layer design with SMD components</li>
+                    </ul>
+
+                    <h2>Design Process</h2>
+
+                    <h3>1. PWM Generation</h3>
+                    <p>
+                        The audio input signal is compared with a high-frequency triangle wave (switching frequency typically 300-500 kHz) to generate a PWM signal. The duty cycle of this signal corresponds to the amplitude of the input audio.
+                    </p>
+
+                    <h3>2. Power Stage</h3>
+                    <p>
+                        The PWM signal drives MOSFETs in an H-bridge configuration, switching the speaker load between positive and negative supply rails. Gate drivers provide the necessary current to rapidly switch the MOSFETs.
+                    </p>
+
+                    <h3>3. Output Filter Design</h3>
+                    <p>
+                        An LC filter reconstructs the audio signal from the PWM output, attenuating the high-frequency switching components while passing the audio frequencies. The filter cutoff was designed to be above 20 kHz (audio range) but well below the switching frequency.
+                    </p>
+
+                    <h3>4. PCB Layout Considerations</h3>
+                    <ul>
+                        <li>Minimized loop areas in high-current paths to reduce EMI</li>
+                        <li>Proper ground plane design for low impedance returns</li>
+                        <li>Thermal relief for power components</li>
+                        <li>Separation between analog and digital sections</li>
+                    </ul>
+
+                    <h2>Skills Demonstrated</h2>
+                    <div class="project-tech" style="margin-top: var(--space-lg);">
+                        <span>KiCad</span>
+                        <span>PCB Design</span>
+                        <span>Analog Circuits</span>
+                        <span>PWM</span>
+                        <span>LC Filters</span>
+                        <span>SMD Soldering</span>
+                        <span>Multisim</span>
+                        <span>Signal Analysis</span>
+                    </div>
+
+                    <h2>Team</h2>
+                    <p>
+                        This project was completed as part of a team effort in ECE371. Working collaboratively allowed us to divide responsibilities across schematic design, simulation, PCB layout, and testing.
+                    </p>
+                </div>
+
+                <!-- Related Projects -->
+                <div class="related-projects">
+                    <h2>Other Projects</h2>
+                    <div class="related-grid">
+                        <a href="project-rf-robot.html" class="related-card">
+                            <span class="related-title">RF Coverage Mapping Robot</span>
+                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
+                        </a>
+                        <a href="project-kitchen-guardian.html" class="related-card">
+                            <span class="related-title">Kitchen Guardian AI</span>
+                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
+                        </a>
+                        <a href="project-tracking-camera.html" class="related-card">
+                            <span class="related-title">Object Tracking Camera</span>
+                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">Pranay KC</span>
+                    <p>Embedded Systems & Robotics Engineer</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/Pranay-KC10" target="_blank" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="mailto:pranayrajkc@gmail.com" aria-label="Email">
+                        <i class="bi bi-envelope-fill"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Pranay KC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/scripts.js"></script>
+</body>
+</html>
