@@ -1224,10 +1224,14 @@ ul {
     text-decoration: none;
     transition: color var(--transition-fast);
     cursor: pointer;
+    position: relative;
+    z-index: 10;
+    display: inline-block;
 }
 
 .contact-item a:hover {
     color: var(--accent-primary);
+    text-decoration: underline;
 }
 
 .contact-form {
