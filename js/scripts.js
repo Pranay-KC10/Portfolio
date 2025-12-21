@@ -14,22 +14,10 @@
     const themeIcon = document.getElementById('themeIcon');
     const html = document.documentElement;
 
-    // Check if returning from a project page - toggle theme
-    const returningFromProject = sessionStorage.getItem('visitedProject');
-
-    let savedTheme;
-
-    if (returningFromProject && window.location.pathname.includes('index.html') ||
-        (returningFromProject && window.location.pathname.endsWith('/'))) {
-        // Toggle theme when returning to home from project page
-        const currentTheme = localStorage.getItem('theme') || 'dark';
-        savedTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('theme', savedTheme);
-        sessionStorage.removeItem('visitedProject');
-    } else {
-        // Default to dark on first visit, otherwise use saved
-        savedTheme = localStorage.getItem('theme') || 'dark';
-    }
+    // Toggle theme on every page load/reload
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    const savedTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', savedTheme);
 
     html.setAttribute('data-theme', savedTheme);
     updateThemeIcon(savedTheme);
