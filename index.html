@@ -158,7 +158,7 @@ p{ margin:0; text-wrap:pretty; }
 .portrait .tag b{ color:var(--accent-ink); }
 @media(max-width:780px){
   .hero-grid{ grid-template-columns:1fr; }
-  .portrait{ order:-1; max-width:300px; }
+  .portrait{ order:-1; max-width:300px; margin:0 auto; }
 }
 .hero-about{
   display:grid; grid-template-columns:repeat(4,1fr); gap:0;
@@ -326,7 +326,7 @@ section{ scroll-margin-top:80px; }
 @media(prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; } }
 
 /* ── Touch devices: disable hover-only video overlays ── */
-@media(hover:none){ .proj-vid{ display:none; } }
+@media(hover:none){ .proj-vid{ opacity:1; } }
 
 /* ── Mobile compact pass (≤640px) ── */
 @media(max-width:640px){
@@ -991,13 +991,29 @@ if(window.matchMedia('(max-width:640px)').matches){
   });
 }
 
-// hover-to-play videos on project cards
-document.querySelectorAll('.proj').forEach(card => {
-  const vid = card.querySelector('.proj-vid');
-  if (!vid) return;
-  card.addEventListener('mouseenter', () => vid.play());
-  card.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
-});
+// project card videos
+const isTouch = window.matchMedia('(hover:none)').matches;
+if(isTouch){
+  // Mobile: autoplay when card scrolls into view
+  const vidObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      const vid = e.target.querySelector('.proj-vid');
+      if(!vid) return;
+      vid.muted = true;
+      if(e.isIntersecting) vid.play().catch(()=>{});
+      else { vid.pause(); vid.currentTime = 0; }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.proj').forEach(card => vidObs.observe(card));
+} else {
+  // Desktop: hover to play
+  document.querySelectorAll('.proj').forEach(card => {
+    const vid = card.querySelector('.proj-vid');
+    if(!vid) return;
+    card.addEventListener('mouseenter', () => vid.play());
+    card.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
+  });
+}
 
 // mobile nav
 const burger = document.getElementById('navBurger');

@@ -209,8 +209,13 @@ p{ margin:0; text-wrap:pretty; }
 <script>
 const wrap = document.getElementById('vidWrap');
 const vid  = document.getElementById('demoVid');
-wrap.addEventListener('mouseenter', () => vid.play());
-wrap.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
+if(window.matchMedia('(hover:none)').matches){
+  vid.muted = true;
+  vid.play().catch(()=>{});
+} else {
+  wrap.addEventListener('mouseenter', () => vid.play());
+  wrap.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
+}
 </script>
 </body>
 </html>
