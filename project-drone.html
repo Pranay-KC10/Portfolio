@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Autonomous RSSI Mapping Drone — Pranay KC</title>
+<meta name="description" content="Autonomous VTOL drone for 3D RSSI coverage mapping over MAVLink/LoRa — senior capstone by Pranay KC." />
+<link rel="icon" href="assets/favicon.ico" />
+<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('pkc-theme')||'light')</script>
+<script src="js/theme.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg: oklch(0.984 0.004 255);
+  --surface: oklch(0.964 0.006 255);
+  --ink: oklch(0.21 0.014 255);
+  --muted: oklch(0.50 0.012 255);
+  --faint: oklch(0.66 0.010 255);
+  --line: oklch(0.21 0.014 255 / 0.13);
+  --line-strong: oklch(0.21 0.014 255 / 0.26);
+  --accent: oklch(0.52 0.085 248);
+  --accent-ink: oklch(0.46 0.092 248);
+  --card: oklch(0.998 0.003 255);
+  --sans: "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: "Newsreader", Georgia, serif;
+  --maxw: 1040px;
+  --pad: clamp(20px, 5vw, 64px);
+}
+[data-theme="dark"]{
+  --bg: oklch(0.19 0.012 260);
+  --surface: oklch(0.225 0.013 260);
+  --ink: oklch(0.95 0.006 260);
+  --muted: oklch(0.70 0.012 260);
+  --faint: oklch(0.56 0.012 260);
+  --line: oklch(0.95 0.006 260 / 0.14);
+  --line-strong: oklch(0.95 0.006 260 / 0.28);
+  --accent: oklch(0.74 0.079 248);
+  --accent-ink: oklch(0.80 0.070 248);
+  --card: oklch(0.225 0.013 260);
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.6; letter-spacing:-0.006em; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; text-decoration:none; }
+img{ display:block; max-width:100%; }
+h1,h2,h3{ margin:0; font-weight:600; letter-spacing:-0.025em; line-height:1.05; }
+p{ margin:0; text-wrap:pretty; }
+.wrap{ max-width:var(--maxw); margin:0 auto; padding-inline:var(--pad); }
+.kicker{ font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-ink); }
+
+/* nav */
+.nav{ position:sticky; top:0; z-index:50; background:color-mix(in oklab, var(--bg) 82%, transparent); backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--line); }
+.nav-inner{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+.back{ display:inline-flex; align-items:center; gap:9px; font-family:var(--mono); font-size:13px; color:var(--muted); transition:color .15s; }
+.back:hover{ color:var(--ink); }
+.back .arr{ transition:transform .18s; }
+.back:hover .arr{ transform:translateX(-3px); }
+.nav-cta{ font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em; padding:8px 15px; border:1px solid var(--line-strong); border-radius:100px; transition:.18s; }
+.nav-cta:hover{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.theme-btn{ font-family:var(--mono); font-size:15px; background:none; border:none; cursor:pointer; color:var(--faint); padding:0; transition:color .15s; line-height:1; }
+.theme-btn:hover{ color:var(--ink); }
+
+/* hero */
+.phero{ padding-top:clamp(48px,7vw,90px); padding-bottom:clamp(36px,5vw,60px); }
+.cats{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+.cats span{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-ink); background:color-mix(in oklab, var(--accent) 12%, transparent); padding:4px 9px; border-radius:100px; }
+.phero h1{ font-size:clamp(36px,6vw,68px); letter-spacing:-0.04em; line-height:1; }
+.phero .role{ font-family:var(--serif); font-style:italic; font-size:clamp(20px,2.8vw,27px); color:var(--accent-ink); margin-top:18px; }
+.phero .sub{ margin-top:18px; max-width:60ch; color:var(--muted); font-size:18px; }
+
+/* meta bar */
+.meta{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:12px; background:var(--card); margin-top:38px; overflow:hidden; }
+.meta > div{ padding:18px 22px; border-right:1px solid var(--line); }
+.meta > div:last-child{ border-right:none; }
+.meta .k{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--faint); }
+.meta .v{ font-size:15.5px; font-weight:600; margin-top:6px; letter-spacing:-0.01em; }
+@media(max-width:680px){ .meta{ grid-template-columns:1fr 1fr; } .meta > div:nth-child(2){ border-right:none; } .meta > div:nth-child(1),.meta > div:nth-child(2){ border-bottom:1px solid var(--line); } }
+
+/* media */
+.media{ aspect-ratio:16/9; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:clamp(28px,4vw,48px) 0; background:repeating-linear-gradient(45deg, var(--surface), var(--surface) 12px, color-mix(in oklab, var(--accent) 8%, var(--surface)) 12px, color-mix(in oklab, var(--accent) 8%, var(--surface)) 24px); display:flex; align-items:center; justify-content:center; }
+.media span{ font-family:var(--mono); font-size:13px; letter-spacing:0.04em; color:var(--muted); background:var(--card); padding:9px 16px; border:1px solid var(--line); border-radius:8px; }
+.media img{ width:100%; height:100%; object-fit:cover; }
+
+/* 3D model viewer */
+.model-wrap{ border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:clamp(28px,4vw,48px) 0; background:var(--surface); }
+model-viewer{ width:100%; aspect-ratio:4/3; min-height:420px; background:var(--surface); --poster-color:transparent; display:block; }
+.model-caption{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:10px; }
+
+/* content */
+.body{ padding-bottom:clamp(60px,9vw,110px); }
+.section{ padding:clamp(36px,5vw,64px) 0; border-top:1px solid var(--line); display:grid; grid-template-columns:0.7fr 1.6fr; gap:clamp(24px,5vw,64px); }
+.section h2{ font-size:clamp(22px,3vw,30px); letter-spacing:-0.03em; }
+.section .lede{ color:var(--muted); font-size:16.5px; }
+.section .lede p{ margin-bottom:16px; }
+.section .lede p:last-child{ margin-bottom:0; }
+.section .lede ul{ margin:0; padding-left:0; list-style:none; display:grid; gap:10px; }
+.section .lede li{ position:relative; padding-left:20px; }
+.section .lede li::before{ content:""; position:absolute; left:2px; top:10px; width:6px; height:6px; border-radius:2px; background:var(--accent); transform:rotate(45deg); }
+.todo{ margin-top:6px; font-family:var(--mono); font-size:12.5px; color:var(--faint); border:1px dashed var(--line-strong); border-radius:8px; padding:14px 16px; }
+@media(max-width:680px){ .section{ grid-template-columns:1fr; gap:14px; } }
+
+/* foot */
+.foot{ border-top:1px solid var(--line); padding:30px 0; }
+.foot-inner{ display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; color:var(--faint); }
+.foot-inner a:hover{ color:var(--accent-ink); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html#projects" class="back"><span class="arr">←</span> Back to projects</a>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="theme-btn" id="themeBtn" onclick="PKCTheme.toggle()" aria-label="Toggle dark/light mode">☾</button>
+      <a href="Pranay_KC_CV.pdf" target="_blank" rel="noopener" class="nav-cta">CV →</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phero">
+  <div class="wrap">
+    <div class="cats"><span>Senior Capstone</span><span>VTOL Drone</span><span>Autonomy</span><span>RF Sensing</span></div>
+    <h1>Autonomous RSSI<br>Mapping Drone</h1>
+    <p class="role">Mapping the invisible — in three dimensions.</p>
+    <p class="sub">A VTOL fixed-wing drone that autonomously surveys an airspace and builds a 3D map of wireless signal coverage — fusing GPS, IMU, and barometer for accurate position tagging, with mmWave radar for obstacle avoidance and a ground station for planning and analysis.</p>
+
+    <div class="meta">
+      <div><div class="k">Type</div><div class="v">Senior Capstone · 2026</div></div>
+      <div><div class="k">Team</div><div class="v">7 students, 2 cohorts</div></div>
+      <div><div class="k">Endurance</div><div class="v">1–1.5 hr target</div></div>
+      <div><div class="k">Status</div><div class="v">In progress</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="model-wrap">
+    <model-viewer
+      src="assets/models/drone-assembly.glb"
+      alt="Partially assembled VTOL RSSI mapping drone"
+      camera-controls
+      auto-rotate
+      auto-rotate-delay="2000"
+      rotation-per-second="30deg"
+      environment-image="neutral"
+      shadow-intensity="0.8"
+      exposure="1.1"
+      loading="eager"
+      ar
+    ></model-viewer>
+  </div>
+  <p class="model-caption">Drag to rotate &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Partial assembly — build in progress</p>
+</div>
+
+<main class="body">
+  <div class="wrap">
+
+    <section class="section">
+      <h2>The problem</h2>
+      <div class="lede">
+        <p>RF coverage is usually evaluated two ways, and both are flawed. Crowdsourced data from devices already on the network carries a survivorship bias — a device has to have signal to report it. Manual surveys by technicians introduce human error, and small changes in height, antenna tilt, or even a person's presence can skew results at high frequencies.</p>
+        <p>Neither approach gives repeatable, spatially-referenced measurements across an open volume of air.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Our solution</h2>
+      <div class="lede">
+        <p>An unmanned aircraft that collects geo-referenced RSSI measurements across 3D space with minimal human intervention — cheaper, faster, and more standardized than sending people into the field, especially over large rural areas.</p>
+        <ul>
+          <li>Flies an autonomously generated coverage path using boustrophedon decomposition — layered, back-and-forth sweeps that minimize repositioning.</li>
+          <li>An Extended Kalman Filter fuses IMU, GPS, and barometer data to accurately tag the position of every sample.</li>
+          <li>A 60–64&nbsp;GHz FMCW radar acts as the drone's "vision" for obstacle detection and terrain awareness.</li>
+          <li>Post-flight, the ground station uses Kriging interpolation to build a volumetric 3D radio environment map.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>System architecture</h2>
+      <div class="lede">
+        <p>The system splits into a lightweight drone and a ground station, so heavy computation stays off the aircraft to preserve weight and flight time.</p>
+        <ul>
+          <li><b>Drone</b> — an STM32 central control unit bridges the ground station to an ArduPilot flight controller, coordinating radar and data-acquisition subsystems over a CAN-FD bus.</li>
+          <li><b>Ground station</b> — plans missions, sets paths, monitors telemetry live, and handles post-flight 3D map generation.</li>
+          <li><b>Dual radio link</b> — long-range LoRa (915&nbsp;MHz) carries essential telemetry and operator overrides in flight; high-bandwidth WiFi bulk-transfers the full sensor logs once the drone returns.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Subsystems</h2>
+      <div class="lede">
+        <ul>
+          <li><b>Airframe</b> — Flightory Super Stingray quadplane VTOL, 3D-printed in lightweight LW-PLA; fixed-wing cruise with four lift motors plus a pusher.</li>
+          <li><b>Power</b> — 24&nbsp;V LiPo pack driving five brushless motors, with EMI-filtered buck-regulated 5&nbsp;V / 3.3&nbsp;V rails for the avionics.</li>
+          <li><b>Radar</b> — TI IWR6843ISK 60–64&nbsp;GHz mmWave module, ~20&nbsp;m range, 120° azimuth field of view.</li>
+          <li><b>Data acquisition</b> — ESP32-C3 polling a custom RSSI receiver, geotagging against GPS, logging to SD with CRC checksums.</li>
+        </ul>
+        <div class="todo">Budget: ~$1,300 midpoint, within a $2,500 ceiling. Photos and flight footage coming as the build progresses.</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>© 2026 Pranay KC</div>
+    <div style="display:flex; gap:22px;">
+      <a href="index.html#projects">All projects</a>
+      <a href="https://github.com/Pranay-KC10" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mail.google.com/mail/?view=cm&to=pranayrajkc@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</body>
+</html>

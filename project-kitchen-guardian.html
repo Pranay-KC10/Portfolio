@@ -1,198 +1,190 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kitchen Guardian AI - Real-time computer vision system for kitchen safety monitoring. By Pranay KC.">
-    <meta name="author" content="Pranay KC">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kitchen Guardian AI — Pranay KC</title>
+<meta name="description" content="Real-time computer vision system for kitchen safety monitoring using YOLO object detection — by Pranay KC." />
+<link rel="icon" href="assets/favicon.ico" />
+<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('pkc-theme')||'light')</script>
+<script src="js/theme.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg: oklch(0.984 0.004 255);
+  --surface: oklch(0.964 0.006 255);
+  --ink: oklch(0.21 0.014 255);
+  --muted: oklch(0.50 0.012 255);
+  --faint: oklch(0.66 0.010 255);
+  --line: oklch(0.21 0.014 255 / 0.13);
+  --line-strong: oklch(0.21 0.014 255 / 0.26);
+  --accent: oklch(0.52 0.085 248);
+  --accent-ink: oklch(0.46 0.092 248);
+  --card: oklch(0.998 0.003 255);
+  --sans: "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: "Newsreader", Georgia, serif;
+  --maxw: 1040px;
+  --pad: clamp(20px, 5vw, 64px);
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.6; letter-spacing:-0.006em; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; text-decoration:none; }
+img{ display:block; max-width:100%; }
+h1,h2,h3{ margin:0; font-weight:600; letter-spacing:-0.025em; line-height:1.05; }
+p{ margin:0; text-wrap:pretty; }
+.wrap{ max-width:var(--maxw); margin:0 auto; padding-inline:var(--pad); }
+.kicker{ font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-ink); }
 
-    <title>Kitchen Guardian AI | Pranay KC</title>
+/* nav */
+.nav{ position:sticky; top:0; z-index:50; background:color-mix(in oklab, var(--bg) 82%, transparent); backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--line); }
+.nav-inner{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+.back{ display:inline-flex; align-items:center; gap:9px; font-family:var(--mono); font-size:13px; color:var(--muted); transition:color .15s; }
+.back:hover{ color:var(--ink); }
+.back .arr{ transition:transform .18s; }
+.back:hover .arr{ transform:translateX(-3px); }
+.nav-cta{ font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em; padding:8px 15px; border:1px solid var(--line-strong); border-radius:100px; transition:.18s; }
+.nav-cta:hover{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+/* hero */
+.phero{ padding-top:clamp(48px,7vw,90px); padding-bottom:clamp(36px,5vw,60px); }
+.cats{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+.cats span{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-ink); background:color-mix(in oklab, var(--accent) 12%, transparent); padding:4px 9px; border-radius:100px; }
+.phero h1{ font-size:clamp(36px,6vw,68px); letter-spacing:-0.04em; line-height:1; }
+.phero .role{ font-family:var(--serif); font-style:italic; font-size:clamp(20px,2.8vw,27px); color:var(--accent-ink); margin-top:18px; }
+.phero .sub{ margin-top:18px; max-width:60ch; color:var(--muted); font-size:18px; }
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+/* meta bar */
+.meta{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:12px; background:var(--card); margin-top:38px; overflow:hidden; }
+.meta > div{ padding:18px 22px; border-right:1px solid var(--line); }
+.meta > div:last-child{ border-right:none; }
+.meta .k{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--faint); }
+.meta .v{ font-size:15.5px; font-weight:600; margin-top:6px; letter-spacing:-0.01em; }
+@media(max-width:680px){ .meta{ grid-template-columns:1fr 1fr; } .meta > div:nth-child(2){ border-right:none; } .meta > div:nth-child(1),.meta > div:nth-child(2){ border-bottom:1px solid var(--line); } }
 
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+[data-theme="dark"]{
+  --bg: oklch(0.19 0.012 260);
+  --surface: oklch(0.225 0.013 260);
+  --ink: oklch(0.95 0.006 260);
+  --muted: oklch(0.70 0.012 260);
+  --faint: oklch(0.56 0.012 260);
+  --line: oklch(0.95 0.006 260 / 0.14);
+  --line-strong: oklch(0.95 0.006 260 / 0.28);
+  --accent: oklch(0.74 0.079 248);
+  --accent-ink: oklch(0.80 0.070 248);
+  --card: oklch(0.225 0.013 260);
+}
+.theme-btn{ font-family:var(--mono); font-size:15px; background:none; border:none; cursor:pointer; color:var(--faint); padding:0; transition:color .15s; line-height:1; }
+.theme-btn:hover{ color:var(--ink); }
+/* media */
+.media{ aspect-ratio:16/10; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:clamp(28px,4vw,48px) 0; background:var(--surface); }
+.media img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; display:block; }
+.media:hover img{ transform:scale(1.04); }
 
-    <!-- Custom CSS -->
-    <link href="css/styles.css" rel="stylesheet">
+/* content */
+.body{ padding-bottom:clamp(60px,9vw,110px); }
+.section{ padding:clamp(36px,5vw,64px) 0; border-top:1px solid var(--line); display:grid; grid-template-columns:0.7fr 1.6fr; gap:clamp(24px,5vw,64px); }
+.section h2{ font-size:clamp(22px,3vw,30px); letter-spacing:-0.03em; }
+.section .lede{ color:var(--muted); font-size:16.5px; }
+.section .lede p{ margin-bottom:16px; }
+.section .lede p:last-child{ margin-bottom:0; }
+.section .lede h3{ font-size:17px; letter-spacing:-0.01em; color:var(--ink); margin:20px 0 8px; }
+.section .lede ul{ margin:0; padding-left:0; list-style:none; display:grid; gap:10px; }
+.section .lede li{ position:relative; padding-left:20px; }
+.section .lede li::before{ content:""; position:absolute; left:2px; top:10px; width:6px; height:6px; border-radius:2px; background:var(--accent); transform:rotate(45deg); }
+.tags{ display:flex; flex-wrap:wrap; gap:7px 14px; font-family:var(--mono); font-size:11.5px; color:var(--faint); margin-top:16px; }
+@media(max-width:680px){ .section{ grid-template-columns:1fr; gap:14px; } }
+
+/* foot */
+.foot{ border-top:1px solid var(--line); padding:30px 0; }
+.foot-inner{ display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; color:var(--faint); }
+.foot-inner a:hover{ color:var(--accent-ink); }
+</style>
 </head>
 <body>
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
-        <i class="bi bi-moon-fill" id="themeIcon"></i>
-    </button>
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">Pranay KC</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span class="hamburger"></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html#about" class="nav-link">About</a></li>
-                <li><a href="index.html#projects" class="nav-link">Projects</a></li>
-                <li><a href="index.html#experience" class="nav-link">Experience</a></li>
-                <li><a href="index.html#skills" class="nav-link">Skills</a></li>
-                <li><a href="index.html#hobbies" class="nav-link">Hobbies</a></li>
-                <li><a href="resume.html" class="nav-link">Resume</a></li>
-                <li><a href="index.html#contact" class="nav-link nav-cta">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html#projects" class="back"><span class="arr">←</span> Back to projects</a>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="theme-btn" id="themeBtn" onclick="PKCTheme.toggle()" aria-label="Toggle dark/light mode">☾</button>
+      <a href="Pranay_KC_CV.pdf" target="_blank" rel="noopener" class="nav-cta">CV →</a>
+    </div>
+  </div>
+</nav>
 
-    <!-- Project Page -->
-    <main class="project-page">
-        <div class="section">
-            <div class="container">
-                <!-- Back Link -->
-                <a href="index.html#projects" class="project-back">
-                    <i class="bi bi-arrow-left"></i> Back to Projects
-                </a>
+<header class="phero">
+  <div class="wrap">
+    <div class="cats"><span>Computer Vision</span><span>AI / ML</span><span>Python</span></div>
+    <h1>Kitchen<br>Guardian AI</h1>
+    <p class="role">Making kitchens safer, one frame at a time.</p>
+    <p class="sub">A real-time computer vision system for kitchen safety monitoring — YOLO-based object detection identifies people, cooking equipment, and potential hazards in live video with bounding boxes and labels.</p>
 
-                <!-- Project Hero -->
-                <div class="project-hero">
-                    <div class="project-tags" style="justify-content: center; margin-bottom: var(--space-lg);">
-                        <span class="tag">Computer Vision</span>
-                        <span class="tag">AI/ML</span>
-                        <span class="tag">Python</span>
-                    </div>
-                    <h1>Kitchen Guardian AI</h1>
-                    <p class="project-meta">
-                        <span><i class="bi bi-calendar3"></i> 2025</span>
-                        <span><i class="bi bi-building"></i> Independent Project</span>
-                    </p>
-                </div>
+    <div class="meta">
+      <div><div class="k">Model</div><div class="v">YOLOv8</div></div>
+      <div><div class="k">Vision lib</div><div class="v">OpenCV · Python</div></div>
+      <div><div class="k">Context</div><div class="v">Independent · 2025</div></div>
+      <div><div class="k">Status</div><div class="v">Prototype · Complete</div></div>
+    </div>
+  </div>
+</header>
 
-                <!-- Project Gallery -->
-                <div class="project-gallery">
-                    <img src="assets/images/projects/kitchen-guardian.png" alt="Kitchen Guardian AI Object Detection Demo">
-                </div>
+<div class="wrap">
+  <div class="media">
+    <img src="assets/images/projects/kitchen-guardian.png" alt="Kitchen Guardian AI object detection demo" />
+  </div>
+</div>
 
-                <!-- Project Actions -->
-                <div class="project-actions">
-                    <a href="https://github.com/Pranay-KC10" target="_blank" class="btn btn-secondary">
-                        <i class="bi bi-github"></i> View on GitHub
-                    </a>
-                </div>
+<main class="body">
+  <div class="wrap">
 
-                <!-- Project Body -->
-                <div class="project-body">
-                    <h2>Overview</h2>
-                    <p>
-                        Kitchen Guardian AI is a real-time computer vision system designed for kitchen safety monitoring. Using object detection algorithms, the system identifies potential hazards, tracks activity, and monitors cooking environments to prevent accidents.
-                    </p>
-                    <p>
-                        The project demonstrates the application of modern deep learning techniques to practical safety problems, combining object detection with real-time video processing.
-                    </p>
+    <section class="section">
+      <h2>Overview</h2>
+      <div class="lede">
+        <p>Kitchen Guardian AI monitors a kitchen environment in real time using object detection. The system identifies people, cooking equipment, and potential hazards — flagging situations like unattended burners or dangerous proximity to hot surfaces.</p>
+        <p>The project applies modern deep learning techniques to a practical safety problem, combining YOLO inference with real-time video processing in a Python pipeline that runs on standard hardware.</p>
+      </div>
+    </section>
 
-                    <h2>Features</h2>
-                    <ul>
-                        <li><strong>Real-time Object Detection:</strong> Identifies people, cooking equipment, and potential hazards in the video feed</li>
-                        <li><strong>Activity Monitoring:</strong> Tracks movement and activity patterns in the kitchen</li>
-                        <li><strong>Hazard Detection:</strong> Identifies potentially dangerous situations (unattended stove, etc.)</li>
-                        <li><strong>Visual Feedback:</strong> Displays bounding boxes and labels for detected objects</li>
-                    </ul>
+    <section class="section">
+      <h2>How it works</h2>
+      <div class="lede">
+        <h3>Video Processing Pipeline</h3>
+        <ul>
+          <li>Frame capture from webcam or video stream.</li>
+          <li>Preprocessing and resizing for model input.</li>
+          <li>YOLO inference — single-pass detection across the full frame.</li>
+          <li>Post-processing and non-maximum suppression.</li>
+          <li>Visualization with bounding boxes and class labels.</li>
+        </ul>
+        <h3>Detection Model</h3>
+        <p>YOLOv8's single-pass architecture makes it suitable for real-time applications where latency matters. Pre-trained weights are used as a starting point, with fine-tuning possible for kitchen-specific object classes.</p>
+        <h3>Safety Logic</h3>
+        <ul>
+          <li><b>Hazard detection</b> — flags potentially dangerous situations (unattended stove, etc.).</li>
+          <li><b>Activity monitoring</b> — tracks movement and activity patterns over time.</li>
+          <li><b>Visual feedback</b> — live bounding boxes and labels on the video feed.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>OpenCV</span><span>YOLOv8</span><span>Computer Vision</span><span>Deep Learning</span><span>NumPy</span><span>Real-time Processing</span></div>
+      </div>
+    </section>
 
-                    <h2>Technical Implementation</h2>
+  </div>
+</main>
 
-                    <h3>Object Detection Model</h3>
-                    <p>
-                        The system uses YOLO (You Only Look Once) for real-time object detection. YOLO's single-pass architecture makes it ideal for real-time applications where latency is critical.
-                    </p>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>© 2026 Pranay KC</div>
+    <div style="display:flex; gap:22px;">
+      <a href="index.html#projects">All projects</a>
+      <a href="https://github.com/Pranay-KC10" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mail.google.com/mail/?view=cm&to=pranayrajkc@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
 
-                    <h3>Video Processing Pipeline</h3>
-                    <ul>
-                        <li>Frame capture from webcam or video stream</li>
-                        <li>Preprocessing and resizing for model input</li>
-                        <li>Inference through detection model</li>
-                        <li>Post-processing and non-maximum suppression</li>
-                        <li>Visualization with bounding boxes and labels</li>
-                    </ul>
-
-                    <h3>Technology Stack</h3>
-                    <ul>
-                        <li><strong>Python:</strong> Core programming language</li>
-                        <li><strong>OpenCV:</strong> Video capture and image processing</li>
-                        <li><strong>YOLO:</strong> Object detection model</li>
-                        <li><strong>NumPy:</strong> Numerical computations</li>
-                    </ul>
-
-                    <h2>Skills Demonstrated</h2>
-                    <div class="project-tech" style="margin-top: var(--space-lg);">
-                        <span>Python</span>
-                        <span>OpenCV</span>
-                        <span>YOLO</span>
-                        <span>Computer Vision</span>
-                        <span>Deep Learning</span>
-                        <span>Real-time Processing</span>
-                        <span>NumPy</span>
-                    </div>
-
-                    <h2>Future Enhancements</h2>
-                    <ul>
-                        <li>Integration with smart home systems for alerts</li>
-                        <li>Custom model training for kitchen-specific objects</li>
-                        <li>Temporal analysis for detecting prolonged hazardous conditions</li>
-                        <li>Mobile app for remote monitoring</li>
-                    </ul>
-                </div>
-
-                <!-- Related Projects -->
-                <div class="related-projects">
-                    <h2>Other Projects</h2>
-                    <div class="related-grid">
-                        <a href="project-rf-robot.html" class="related-card">
-                            <span class="related-title">RF Coverage Mapping Robot</span>
-                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
-                        </a>
-                        <a href="project-amplifier.html" class="related-card">
-                            <span class="related-title">Stereo Class D Amplifier</span>
-                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
-                        </a>
-                        <a href="project-tracking-camera.html" class="related-card">
-                            <span class="related-title">Object Tracking Camera</span>
-                            <span class="related-arrow"><i class="bi bi-arrow-right"></i></span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span class="footer-logo">Pranay KC</span>
-                    <p>Embedded Systems & Robotics Engineer</p>
-                </div>
-                <div class="footer-social">
-                    <a href="https://github.com/Pranay-KC10" target="_blank" aria-label="GitHub">
-                        <i class="bi bi-github"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank" aria-label="LinkedIn">
-                        <i class="bi bi-linkedin"></i>
-                    </a>
-                    <a href="mailto:pranayrajkc@gmail.com" aria-label="Email">
-                        <i class="bi bi-envelope-fill"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Pranay KC. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="js/scripts.js"></script>
 </body>
 </html>
