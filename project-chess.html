@@ -13,16 +13,16 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --bg: oklch(0.984 0.004 255);
-  --surface: oklch(0.964 0.006 255);
-  --ink: oklch(0.21 0.014 255);
-  --muted: oklch(0.50 0.012 255);
-  --faint: oklch(0.66 0.010 255);
-  --line: oklch(0.21 0.014 255 / 0.13);
-  --line-strong: oklch(0.21 0.014 255 / 0.26);
-  --accent: oklch(0.52 0.085 248);
-  --accent-ink: oklch(0.46 0.092 248);
-  --card: oklch(0.998 0.003 255);
+  --bg: oklch(0.957 0.014 92);
+  --surface: oklch(0.918 0.018 92);
+  --ink: oklch(0.215 0.02 40);
+  --muted: oklch(0.46 0.02 80);
+  --faint: oklch(0.6 0.018 85);
+  --line: oklch(0.215 0.02 40 / .13);
+  --line-strong: oklch(0.215 0.02 40 / .26);
+  --accent: oklch(0.5 0.085 192);
+  --accent-ink: oklch(0.43 0.072 190);
+  --card: oklch(0.985 0.008 92);
   --sans: "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --serif: "Newsreader", Georgia, serif;
@@ -30,16 +30,16 @@
   --pad: clamp(20px, 5vw, 64px);
 }
 [data-theme="dark"]{
-  --bg: oklch(0.19 0.012 260);
-  --surface: oklch(0.225 0.013 260);
-  --ink: oklch(0.95 0.006 260);
-  --muted: oklch(0.70 0.012 260);
-  --faint: oklch(0.56 0.012 260);
-  --line: oklch(0.95 0.006 260 / 0.14);
-  --line-strong: oklch(0.95 0.006 260 / 0.28);
-  --accent: oklch(0.74 0.079 248);
-  --accent-ink: oklch(0.80 0.070 248);
-  --card: oklch(0.225 0.013 260);
+  --bg: oklch(0.185 0.012 70);
+  --surface: oklch(0.235 0.014 72);
+  --ink: oklch(0.95 0.012 92);
+  --muted: oklch(0.74 0.02 88);
+  --faint: oklch(0.58 0.018 85);
+  --line: oklch(0.95 0.012 92 / .14);
+  --line-strong: oklch(0.95 0.012 92 / .28);
+  --accent: oklch(0.74 0.09 188);
+  --accent-ink: oklch(0.82 0.075 185);
+  --card: oklch(0.25 0.015 72);
 }
 *{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; }
@@ -105,6 +105,13 @@ p{ margin:0; text-wrap:pretty; }
 .foot-inner{ display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; color:var(--faint); }
 .foot-inner a:hover{ color:var(--accent-ink); }
 </style>
+<link rel="stylesheet" href="css/case.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
 
@@ -113,7 +120,7 @@ p{ margin:0; text-wrap:pretty; }
     <a href="index.html#projects" class="back"><span class="arr">←</span> Back to projects</a>
     <div style="display:flex;align-items:center;gap:14px;">
       <button class="theme-btn" id="themeBtn" onclick="PKCTheme.toggle()" aria-label="Toggle dark/light mode">☾</button>
-      <a href="Pranay_KC_CV.pdf" target="_blank" rel="noopener" class="nav-cta">CV →</a>
+      <a href="KC_Pranay_CV.pdf" target="_blank" rel="noopener" class="nav-cta">CV →</a>
     </div>
   </div>
 </nav>
@@ -135,7 +142,14 @@ p{ margin:0; text-wrap:pretty; }
 </header>
 
 <div class="wrap">
-  <div class="media"><img src="assets/images/project-chess.jpg" alt="Smart chess analysis board wired up at the hackathon" /></div>
+  <div class="scene" id="chessScene">
+    <canvas aria-hidden="true"></canvas><div class="labels" aria-hidden="true"></div>
+    <button type="button" class="take" aria-pressed="false">Take it apart</button>
+  </div>
+  <div class="matrix">
+    <div class="mx" aria-hidden="true"></div>
+    <div><b>What the board reads</b><span class="mx-read" aria-hidden="true">Reading the board</span><em>3D model recreated from photos. The game shown is scripted.</em></div>
+  </div>
 </div>
 
 <main class="body">
@@ -144,8 +158,8 @@ p{ margin:0; text-wrap:pretty; }
     <section class="section">
       <h2>Overview</h2>
       <div class="lede">
-        <p>A chess board that understands the game without a single camera. Each square carries two conductive pads, and every piece a conductive base — so placing a piece closes a circuit at that square.</p>
-        <p>Instead of wiring 64 separate sensors, the board uses matrix scanning: drive the rows, read the columns, and a few lines of logic locate every occupied square. A Raspberry Pi 5 runs a local Stockfish engine that reads the live position and suggests the strongest move.</p>
+        <p>A chess board that understands the game without a single camera. One aluminium strip runs under every row and another under every column. Every piece has a conductive base, so placing it joins the two strips at that square and completes the circuit.</p>
+        <p>It is the same idea as a computer keyboard. Instead of wiring 64 separate sensors, the board drives one row at a time and reads the eight columns. The result is an 8 × 8 matrix of ones and zeros. Subtract the last matrix from the new one and a move shows up as −1 where the piece left and +1 where it landed. A Raspberry Pi 5 runs a local Stockfish engine that reads the live position and suggests the strongest move.</p>
       </div>
     </section>
 
@@ -153,7 +167,7 @@ p{ margin:0; text-wrap:pretty; }
       <h2>How it works</h2>
       <div class="lede">
         <ul>
-          <li>Conductive piece bases complete a circuit on each occupied square.</li>
+          <li>Aluminium strips and conductive piece bases complete a circuit on each occupied square.</li>
           <li>Row/column matrix scanning locates pieces with a handful of GPIO lines, not 64 sensors.</li>
           <li>An ESP32 reads the board state and reports it to the host.</li>
           <li>A Raspberry Pi 5 runs Stockfish locally to evaluate and recommend the best move.</li>
@@ -162,14 +176,9 @@ p{ margin:0; text-wrap:pretty; }
     </section>
 
     <section class="section">
-      <h2>Demo</h2>
+      <h2>The real board</h2>
       <div class="lede">
-        <div class="vid-wrap" id="vidWrap">
-          <video id="demoVid" loop playsinline preload="metadata">
-            <source src="assets/images/projects/chess-demo.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <p style="font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:10px;">Hover to play · Live demo of the chess board</p>
+        <div class="media" style="margin:0"><img src="assets/images/web/chess-board.webp" alt="The real chessboard with red and orange pieces, foil on the squares, and its Raspberry Pi and wiring in front" loading="lazy" /></div>
       </div>
     </section>
 
@@ -187,18 +196,17 @@ p{ margin:0; text-wrap:pretty; }
   </div>
 </footer>
 
-<script>
-const wrap = document.getElementById('vidWrap');
-const vid  = document.getElementById('demoVid');
-// Desktop: hover to play
-wrap.addEventListener('mouseenter', () => vid.play().catch(()=>{}));
-wrap.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
-// Mobile: autoplay muted when scrolled into view
-if(window.matchMedia('(hover:none)').matches){
-  vid.muted = true;
-  new IntersectionObserver(([e]) => {
-    if(e.isIntersecting) vid.play().catch(()=>{}); else { vid.pause(); vid.currentTime=0; }
-  }, { threshold:0.5 }).observe(wrap);
+<script type="module">
+const host = document.getElementById('chessScene'), $ = (q) => host.querySelector(q), btn = $('.take'), panel = document.querySelector('.matrix');
+panel.querySelector('.mx').innerHTML = '<i></i>'.repeat(64);
+try {
+  const { chess } = await import('./js/chess-scene.js');
+  const st = await chess({ panel, host, canvas: $('canvas'), labelLayer: $('.labels'), side: 'center', reduced: matchMedia('(prefers-reduced-motion: reduce)').matches });
+  btn.addEventListener('click', () => { const open = st.toggle(); btn.setAttribute('aria-pressed', open); btn.textContent = open ? 'Put it together' : 'Take it apart'; });
+  host.classList.add('ready');
+} catch (err) {
+  console.warn('3D view unavailable.', err);
+  host.remove(); panel.remove();
 }
 </script>
 </body>

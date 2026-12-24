@@ -13,16 +13,16 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --bg: oklch(0.984 0.004 255);
-  --surface: oklch(0.964 0.006 255);
-  --ink: oklch(0.21 0.014 255);
-  --muted: oklch(0.50 0.012 255);
-  --faint: oklch(0.66 0.010 255);
-  --line: oklch(0.21 0.014 255 / 0.13);
-  --line-strong: oklch(0.21 0.014 255 / 0.26);
-  --accent: oklch(0.52 0.085 248);
-  --accent-ink: oklch(0.46 0.092 248);
-  --card: oklch(0.998 0.003 255);
+  --bg: oklch(0.957 0.014 92);
+  --surface: oklch(0.918 0.018 92);
+  --ink: oklch(0.215 0.02 40);
+  --muted: oklch(0.46 0.02 80);
+  --faint: oklch(0.6 0.018 85);
+  --line: oklch(0.215 0.02 40 / .13);
+  --line-strong: oklch(0.215 0.02 40 / .26);
+  --accent: oklch(0.5 0.085 192);
+  --accent-ink: oklch(0.43 0.072 190);
+  --card: oklch(0.985 0.008 92);
   --sans: "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --serif: "Newsreader", Georgia, serif;
@@ -66,16 +66,16 @@ p{ margin:0; text-wrap:pretty; }
 @media(max-width:680px){ .meta{ grid-template-columns:1fr 1fr; } .meta > div:nth-child(2){ border-right:none; } .meta > div:nth-child(1),.meta > div:nth-child(2){ border-bottom:1px solid var(--line); } }
 
 [data-theme="dark"]{
-  --bg: oklch(0.19 0.012 260);
-  --surface: oklch(0.225 0.013 260);
-  --ink: oklch(0.95 0.006 260);
-  --muted: oklch(0.70 0.012 260);
-  --faint: oklch(0.56 0.012 260);
-  --line: oklch(0.95 0.006 260 / 0.14);
-  --line-strong: oklch(0.95 0.006 260 / 0.28);
-  --accent: oklch(0.74 0.079 248);
-  --accent-ink: oklch(0.80 0.070 248);
-  --card: oklch(0.225 0.013 260);
+  --bg: oklch(0.185 0.012 70);
+  --surface: oklch(0.235 0.014 72);
+  --ink: oklch(0.95 0.012 92);
+  --muted: oklch(0.74 0.02 88);
+  --faint: oklch(0.58 0.018 85);
+  --line: oklch(0.95 0.012 92 / .14);
+  --line-strong: oklch(0.95 0.012 92 / .28);
+  --accent: oklch(0.74 0.09 188);
+  --accent-ink: oklch(0.82 0.075 185);
+  --card: oklch(0.25 0.015 72);
 }
 .theme-btn{ font-family:var(--mono); font-size:15px; background:none; border:none; cursor:pointer; color:var(--faint); padding:0; transition:color .15s; line-height:1; }
 .theme-btn:hover{ color:var(--ink); }
@@ -103,6 +103,7 @@ p{ margin:0; text-wrap:pretty; }
 .foot-inner{ display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; color:var(--faint); }
 .foot-inner a:hover{ color:var(--accent-ink); }
 </style>
+<link rel="stylesheet" href="css/case.css" />
 </head>
 <body>
 
@@ -111,7 +112,7 @@ p{ margin:0; text-wrap:pretty; }
     <a href="index.html#projects" class="back"><span class="arr">←</span> Back to projects</a>
     <div style="display:flex;align-items:center;gap:14px;">
       <button class="theme-btn" id="themeBtn" onclick="PKCTheme.toggle()" aria-label="Toggle dark/light mode">☾</button>
-      <a href="Pranay_KC_CV.pdf" target="_blank" rel="noopener" class="nav-cta">CV →</a>
+      <a href="KC_Pranay_CV.pdf" target="_blank" rel="noopener" class="nav-cta">CV →</a>
     </div>
   </div>
 </nav>
@@ -125,7 +126,7 @@ p{ margin:0; text-wrap:pretty; }
 
     <div class="meta">
       <div><div class="k">Platform</div><div class="v">ESP32</div></div>
-      <div><div class="k">Context</div><div class="v">IEEE AP-S NJIT · 2025</div></div>
+      <div><div class="k">Built</div><div class="v">July – Aug. 2025</div></div>
       <div><div class="k">Antenna</div><div class="v">Custom 2.4 GHz PIFA</div></div>
       <div><div class="k">Status</div><div class="v">Prototype · Complete</div></div>
     </div>
@@ -154,6 +155,7 @@ p{ margin:0; text-wrap:pretty; }
       <h2>Hardware</h2>
       <div class="lede">
         <ul>
+          <li><b>Printed frame</b> — adapted from <a href="https://www.thingiverse.com/thing:7091364" target="_blank" rel="noopener" style="text-decoration:underline">Mczapla’s self-balancing robot</a> (CC BY-SA).</li>
           <li><b>ESP32-WROOM-32U</b> — main microcontroller for sensor fusion, control algorithms, and wireless communication.</li>
           <li><b>MPU-6050</b> — 6-axis IMU providing accelerometer and gyroscope data for balance control.</li>
           <li><b>TB6612FNG</b> — dual H-bridge motor driver for DC motor control.</li>
@@ -184,6 +186,7 @@ p{ margin:0; text-wrap:pretty; }
       <div class="lede">
         <ul>
           <li>Functional prototype capable of autonomous RF coverage mapping.</li>
+          <li>Self-balancing with less than 2° tilt error.</li>
           <li>Real-time RSSI heatmap generation and visualization.</li>
           <li>Validated Kalman filter performance with smooth signal filtering.</li>
           <li>Presented at IEEE AP-S NJIT Inauguration and Poster Competition — October 2025.</li>

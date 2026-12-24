@@ -1,0 +1,33 @@
+/* Shared by the project pages: the same content without the boxes */
+.nav, .foot, .section{ border:0 !important; }
+.nav-cta{ border:0 !important; background:var(--ink); color:var(--bg); }
+.cats span{ background:none !important; border:0 !important; padding:0 !important; margin-right:10px; }
+.meta{ border:0 !important; background:none !important; border-radius:0 !important; gap:20px; overflow:visible !important; }
+.meta > div{ border:0 !important; padding:0 !important; }
+.media, .model-wrap, .vid-wrap, .lede div[style*="border"]{ border:0 !important; border-radius:20px !important; overflow:hidden; }
+.tags span{ border:0 !important; background:color-mix(in oklab, var(--ink) 7%, transparent); }
+.lede a[style*="border"]{ border:0 !important; background:color-mix(in oklab, var(--ink) 8%, transparent); }
+.todo{ border:0 !important; padding:0 !important; }
+.role{ font-style:normal !important; font-family:var(--sans) !important; }
+
+/* 3D model on a project page */
+.scene{ position:relative; height:min(72vh,620px); min-height:380px; margin:clamp(20px,3vw,36px) 0 0; border-radius:20px; overflow:hidden; background:radial-gradient(75% 75% at 50% 45% in oklch, color-mix(in oklab, var(--accent) 14%, var(--bg)), var(--surface)); }
+.scene canvas{ position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .7s ease; cursor:grab; }
+.scene canvas.grab{ cursor:grabbing; } .scene.ready canvas{ opacity:1; }
+.scene .take{ position:absolute; z-index:2; left:20px; bottom:20px; font:600 15px var(--sans); padding:12px 22px; border:0; border-radius:100px; background:var(--ink); color:var(--bg); cursor:pointer; }
+.scene .take:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
+.labels{ position:absolute; inset:0; z-index:1; opacity:0; pointer-events:none; overflow:hidden; }
+.dlabel{ position:absolute; left:0; top:0; }
+.dlabel i{ position:absolute; left:0; bottom:0; width:1px; height:var(--len); background:var(--accent-ink); }
+.dlabel i::after{ content:""; position:absolute; bottom:-3px; left:-3px; width:7px; height:7px; border-radius:50%; background:var(--accent-ink); }
+.dlabel span{ position:absolute; left:0; bottom:var(--len); translate:-50% 0; white-space:nowrap; font-size:13px; font-weight:500; line-height:1.4; padding:5px 12px; border-radius:100px; background:var(--card); box-shadow:0 4px 16px -6px oklch(0.2 0.03 255 / .35); }
+.dlabel.below i{ bottom:auto; top:0; } .dlabel.below i::after{ bottom:auto; top:-3px; } .dlabel.below span{ bottom:auto; top:var(--len); }
+.matrix{ display:grid; grid-template-columns:168px 1fr; gap:22px; align-items:center; margin:26px 0 clamp(28px,4vw,48px); }
+.mx{ display:grid; grid-template-columns:repeat(8,1fr); aspect-ratio:1; padding:8px; border-radius:14px; background:oklch(0.2 0.02 258); font:500 13px/1 var(--mono); }
+.mx i{ display:grid; place-items:center; font-style:normal; border-radius:5px; color:oklch(0.5 0.02 258); transition:background-color .25s, color .25s; }
+.mx i.on{ color:oklch(0.93 0.01 258); } .mx i.up{ background:oklch(0.72 0.17 150); color:oklch(0.16 0.03 150); } .mx i.down{ background:oklch(0.66 0.2 25); color:#fff; }
+.matrix b{ display:block; font-weight:600; } .matrix span{ display:block; margin-top:6px; min-height:3em; font-size:16px; line-height:1.5; } .matrix em{ display:block; font-style:normal; font-size:14px; color:var(--muted); }
+@media(max-width:680px){ .dlabel.wide-only{ display:none; } .matrix{ grid-template-columns:148px 1fr; gap:16px; } .mx{ font-size:11.5px; } }
+
+/* build photos */
+.photos{ display:grid; gap:26px; } .photos figure{ margin:0; } .photos img{ width:100%; height:auto; border-radius:20px; } .photos figcaption{ margin-top:10px; font-size:14px; color:var(--muted); }

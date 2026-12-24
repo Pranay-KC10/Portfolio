@@ -4,1030 +4,339 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Pranay KC — Robotics &amp; Controls Engineer</title>
-<meta name="description" content="Pranay KC — Robotics & Controls Engineer. Embedded systems, control theory, and hardware design." />
+<meta name="description" content="Pranay KC is an electrical engineering student at NJIT working on swarm robotics, embedded perception, and control." />
 <meta property="og:title" content="Pranay KC — Robotics &amp; Controls Engineer" />
-<meta property="og:description" content="Embedded systems, control theory, and multi-robot coordination — from control loops and custom hardware to algorithms for autonomous swarms." />
+<meta property="og:description" content="Swarm robotics, embedded perception, and control for autonomous robots." />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="assets/images/profile.jpg" />
+<meta property="og:image" content="assets/images/profile-hero.webp" />
 <link rel="icon" href="assets/favicon.ico" />
-<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('pkc-theme')||'light')</script>
+<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('pkc-theme')||'light');document.documentElement.classList.add('js')</script>
 <script src="js/theme.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-<style>
-:root{
-  --bg: oklch(0.984 0.004 255);
-  --surface: oklch(0.964 0.006 255);
-  --ink: oklch(0.21 0.014 255);
-  --muted: oklch(0.50 0.012 255);
-  --faint: oklch(0.66 0.010 255);
-  --line: oklch(0.21 0.014 255 / 0.13);
-  --line-strong: oklch(0.21 0.014 255 / 0.26);
-  --accent: oklch(0.52 0.085 248);
-  --accent-ink: oklch(0.46 0.092 248);
-  --card: oklch(0.998 0.003 255);
-  --sans: "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --serif: "Newsreader", Georgia, serif;
-  --accent-h: 248;
-  --maxw: 1180px;
-  --pad: clamp(20px, 5vw, 64px);
-}
-[data-theme="dark"]{
-  --bg: oklch(0.19 0.012 260);
-  --surface: oklch(0.225 0.013 260);
-  --ink: oklch(0.95 0.006 260);
-  --muted: oklch(0.70 0.012 260);
-  --faint: oklch(0.56 0.012 260);
-  --line: oklch(0.95 0.006 260 / 0.14);
-  --line-strong: oklch(0.95 0.006 260 / 0.28);
-  --accent: oklch(0.72 0.14 var(--accent-h));
-  --accent-ink: oklch(0.80 0.13 var(--accent-h));
-  --card: oklch(0.225 0.013 260);
-}
-
-*{ box-sizing: border-box; }
-html{ scroll-behavior: smooth; scroll-padding-top: 88px; }
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:var(--sans);
-  font-size:17px; line-height:1.6; letter-spacing:-0.006em;
-  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-}
-a{ color:inherit; text-decoration:none; }
-img{ display:block; max-width:100%; }
-h1,h2,h3,h4{ margin:0; font-weight:600; letter-spacing:-0.025em; line-height:1.05; }
-p{ margin:0; text-wrap:pretty; }
-
-.wrap{ max-width:var(--maxw); margin:0 auto; padding-inline:var(--pad); }
-
-/* mono label */
-.kicker{
-  font-family:var(--mono); font-size:12px; font-weight:500;
-  letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-ink);
-}
-.kicker .num{ color:var(--faint); }
-
-/* ---------- NAV ---------- */
-.nav{
-  position:sticky; top:0; z-index:50;
-  background:color-mix(in oklab, var(--bg) 82%, transparent);
-  backdrop-filter:saturate(1.4) blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.nav-inner{ display:flex; align-items:center; justify-content:space-between; height:64px; }
-.brand{ font-family:var(--mono); font-weight:500; font-size:14px; letter-spacing:0.02em; }
-.brand b{ color:var(--accent-ink); }
-.nav-links{ display:flex; gap:28px; align-items:center; }
-.nav-links a{ font-size:14px; color:var(--muted); transition:color .15s; }
-.nav-links a:hover{ color:var(--ink); }
-.nav-cta{
-  font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em;
-  padding:8px 15px; border:1px solid var(--line-strong); border-radius:100px;
-  color:var(--ink)!important; transition:.18s;
-}
-.nav-cta:hover{ background:var(--ink); color:var(--bg)!important; border-color:var(--ink); }
-.theme-btn{ font-family:var(--mono); font-size:15px; background:none; border:none; cursor:pointer; color:var(--faint); padding:0 2px; transition:color .15s; line-height:1; }
-.theme-btn:hover{ color:var(--ink); }
-.nav-burger{
-  display:none; flex-direction:column; gap:5px; background:none;
-  border:1px solid var(--line-strong); border-radius:100px; cursor:pointer; padding:10px 13px;
-}
-.nav-burger span{ display:block; width:18px; height:1.5px; background:var(--ink); border-radius:2px; transition:.25s; }
-.nav-burger.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
-.nav-burger.open span:nth-child(2){ opacity:0; }
-.nav-burger.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
-@media(max-width:860px){
-  .nav-links a:not(.nav-cta){ display:none; }
-  .nav-burger{ display:flex; }
-}
-@media(max-width:860px){
-  .nav.mobile-open .nav-links{
-    position:absolute; top:64px; left:0; right:0; z-index:48;
-    flex-direction:column; align-items:stretch; gap:0;
-    padding:8px var(--pad) 18px;
-    background:color-mix(in oklab, var(--bg) 94%, transparent);
-    backdrop-filter:saturate(1.4) blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav.mobile-open .nav-links a:not(.nav-cta){
-    display:block; font-size:16px; color:var(--muted);
-    padding:13px 0; border-bottom:1px solid var(--line);
-  }
-  .nav.mobile-open .nav-links a:not(.nav-cta):hover{ color:var(--ink); }
-  .nav.mobile-open .nav-links .nav-cta{ margin-top:12px; display:inline-flex; }
-  .nav.mobile-open .nav-links .theme-btn{ padding:13px 0; border-bottom:1px solid var(--line); width:100%; text-align:left; }
-}
-
-/* ---------- HERO ---------- */
-.hero{ padding-top:clamp(56px,9vw,110px); padding-bottom:clamp(48px,7vw,90px); }
-.hero-grid{ display:grid; grid-template-columns:1.55fr 1fr; gap:clamp(32px,5vw,72px); align-items:center; }
-.hello{ font-family:var(--mono); font-size:13px; letter-spacing:0.06em; color:var(--muted); margin-bottom:20px; }
-.hello::before{ content:""; display:inline-block; width:26px; height:1px; background:var(--faint); vertical-align:middle; margin-right:12px; }
-.hero h1{ font-size:clamp(44px,7.4vw,86px); line-height:0.98; letter-spacing:-0.04em; }
-.hero h1 .light{ color:var(--faint); font-weight:600; }
-.hero-role{ font-family:var(--serif); font-style:italic; font-size:clamp(22px,3vw,30px); color:var(--accent-ink); margin-top:22px; letter-spacing:-0.01em; }
-.hero-sub{ margin-top:22px; max-width:46ch; color:var(--muted); font-size:18px; }
-.hero-actions{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
-.btn{
-  display:inline-flex; align-items:center; gap:9px; font-size:15px; font-weight:500;
-  padding:13px 22px; border-radius:100px; transition:.18s; border:1px solid transparent;
-}
-.btn-primary{ background:var(--ink); color:var(--bg); }
-.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px -12px var(--ink); }
-.btn-ghost{ border-color:var(--line-strong); color:var(--ink); }
-.btn-ghost:hover{ border-color:var(--ink); }
-.btn .arr{ transition:transform .18s; }
-.btn:hover .arr{ transform:translate(3px,-3px); }
-.hero-social{ display:flex; gap:22px; margin-top:34px; font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em; }
-.hero-social a{ color:var(--faint); transition:color .15s; }
-.hero-social a:hover{ color:var(--accent-ink); }
-
-.portrait{ position:relative; }
-.portrait .frame{
-  aspect-ratio:4/5; border-radius:10px; overflow:hidden; border:1px solid var(--line);
-  background:var(--surface);
-}
-.portrait .frame img{ width:100%; height:100%; object-fit:cover; filter:grayscale(0.12) contrast(1.02); }
-.portrait .tag{
-  position:absolute; left:-14px; bottom:22px; background:var(--card);
-  border:1px solid var(--line); border-radius:8px; padding:11px 15px;
-  font-family:var(--mono); font-size:11.5px; line-height:1.5; box-shadow:0 12px 30px -16px oklch(0 0 0 / 0.4);
-}
-.portrait .tag b{ color:var(--accent-ink); }
-@media(max-width:780px){
-  .hero-grid{ grid-template-columns:1fr; }
-  .portrait{ order:-1; max-width:300px; margin:0 auto; }
-}
-.hero-about{
-  display:grid; grid-template-columns:repeat(4,1fr); gap:0;
-  margin-top:30px; border:1px solid var(--line); border-radius:10px; overflow:hidden;
-}
-.hero-about > div{ padding:11px 16px; border-right:1px solid var(--line); }
-.hero-about > div:last-child{ border-right:none; }
-.hero-about .k{ font-family:var(--mono); font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--faint); }
-.hero-about .v{ font-size:13.5px; font-weight:600; letter-spacing:-0.01em; margin-top:4px; }
-@media(max-width:780px){ .hero-about{ grid-template-columns:repeat(2,1fr); } .hero-about > div:nth-child(2){ border-right:none; } .hero-about > div:nth-child(1),.hero-about > div:nth-child(2){ border-bottom:1px solid var(--line); } }
-@media(max-width:640px){ .hero-about .v{ font-size:12.5px; } }
-
-/* marquee strip */
-.strip{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--surface); overflow:hidden; }
-.strip-inner{ display:flex; gap:48px; padding:14px 0; white-space:nowrap; animation:scroll 20s linear infinite; font-family:var(--mono); font-size:13px; letter-spacing:0.04em; color:var(--muted); }
-.strip-inner span{ display:inline-flex; gap:48px; }
-.strip-inner b{ color:var(--accent-ink); font-weight:500; }
-@keyframes scroll{ to{ transform:translateX(-50%); } }
-@media(prefers-reduced-motion:reduce){ .strip-inner{ animation:none; } }
-
-/* ---------- SECTION ---------- */
-section{ scroll-margin-top:80px; }
-.sec{ padding:clamp(64px,9vw,120px) 0; }
-.sec-head{ display:flex; align-items:baseline; justify-content:space-between; gap:24px; margin-bottom:48px; border-bottom:1px solid var(--line); padding-bottom:22px; }
-.sec-head h2{ font-size:clamp(28px,4vw,44px); letter-spacing:-0.03em; }
-.sec-head .lead{ max-width:34ch; color:var(--muted); font-size:16px; text-align:right; }
-@media(max-width:680px){ .sec-head{ flex-direction:column; gap:10px; } .sec-head .lead{ text-align:left; } }
-
-/* ---------- PROJECTS ---------- */
-.projects{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,1.8vw,24px); }
-.proj{
-  display:flex; flex-direction:column; border:1px solid var(--line); border-radius:10px;
-  overflow:hidden; background:var(--card); transition:.22s; will-change:transform;
-}
-.proj:hover{ transform:translateY(-3px); border-color:var(--line-strong); box-shadow:0 18px 40px -24px oklch(0 0 0 / 0.5); }
-.proj-img{ aspect-ratio:16/10; overflow:hidden; background:var(--surface); border-bottom:1px solid var(--line); position:relative; }
-.proj-img img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
-.proj:hover .proj-img img{ transform:scale(1.04); }
-.proj-vid{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .3s; pointer-events:none; }
-.proj:hover .proj-vid{ opacity:1; }
-.proj-body{ padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
-.proj-cats{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-.proj-cats span{ font-family:var(--mono); font-size:9.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-ink); background:color-mix(in oklab, var(--accent) 12%, transparent); padding:3px 8px; border-radius:100px; }
-.proj h3{ font-size:18px; letter-spacing:-0.02em; margin-bottom:7px; }
-.proj p{ color:var(--muted); font-size:14px; line-height:1.5; }
-.proj-tech{ display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:12px; font-family:var(--mono); font-size:10.5px; color:var(--faint); }
-.proj-link{ margin-top:14px; display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:500; color:var(--ink); }
-.proj-link .arr{ transition:transform .18s; }
-.proj:hover .proj-link .arr{ transform:translate(3px,-3px); }
-@media(max-width:860px){ .projects{ grid-template-columns:1fr 1fr; } }
-@media(max-width:540px){ .projects{ grid-template-columns:1fr; } }
-.proj-img.ph{ display:flex; align-items:center; justify-content:center; background:repeating-linear-gradient(45deg, var(--surface), var(--surface) 11px, color-mix(in oklab, var(--accent) 8%, var(--surface)) 11px, color-mix(in oklab, var(--accent) 8%, var(--surface)) 22px); }
-.proj-img.ph span{ font-family:var(--mono); font-size:12px; letter-spacing:0.05em; color:var(--muted); background:var(--card); padding:7px 13px; border:1px solid var(--line); border-radius:6px; }
-
-/* ---------- ABOUT ---------- */
-.about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,6vw,80px); align-items:start; }
-.about-lead{ font-size:clamp(22px,2.6vw,29px); line-height:1.32; letter-spacing:-0.02em; }
-.about-lead em{ font-family:var(--serif); font-style:italic; color:var(--accent-ink); }
-.about-body p{ color:var(--muted); margin-bottom:18px; font-size:16.5px; }
-.about-now{ margin-top:24px; padding:18px 20px; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:15px; }
-.about-now .kicker{ display:block; margin-bottom:8px; }
-@media(max-width:760px){ .about-grid{ grid-template-columns:1fr; gap:32px; } }
-.edu{ margin-top:44px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); }
-.edu-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:18px; flex-wrap:wrap; padding:22px 24px; border-bottom:1px solid var(--line); }
-.edu-head h3{ font-size:20px; letter-spacing:-0.02em; }
-.edu-head .sub{ color:var(--muted); font-size:14.5px; margin-top:5px; }
-.edu-head .yr{ font-family:var(--mono); font-size:12px; letter-spacing:0.04em; color:var(--accent-ink); border:1px solid var(--line-strong); padding:6px 12px; border-radius:100px; }
-.edu-stats{ display:grid; grid-template-columns:repeat(2,1fr); }
-.edu-stats > div{ padding:18px 24px; border-right:1px solid var(--line); }
-.edu-stats > div:last-child{ border-right:none; }
-.edu-stats .k{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--faint); }
-.edu-stats .v{ font-size:17px; font-weight:600; margin-top:6px; letter-spacing:-0.01em; }
-.edu-honors{ padding:15px 24px; border-top:1px solid var(--line); font-size:13.5px; color:var(--muted); }
-.edu-honors b{ color:var(--ink); font-weight:600; }
-@media(max-width:560px){ .edu-stats{ grid-template-columns:1fr; } .edu-stats > div{ border-right:none; border-bottom:1px solid var(--line); } }
-
-/* ---------- EXPERIENCE ---------- */
-.exp{ display:grid; grid-template-columns:1fr; gap:0; }
-.exp-row{ display:grid; grid-template-columns:0.85fr 1.6fr; gap:clamp(20px,4vw,56px); padding:30px 0; border-top:1px solid var(--line); }
-.exp-row:last-child{ border-bottom:1px solid var(--line); }
-.exp-when{ font-family:var(--mono); font-size:12.5px; color:var(--faint); letter-spacing:0.02em; }
-.exp-org{ color:var(--muted); font-size:14.5px; margin-top:6px; }
-.exp-role h3{ font-size:21px; letter-spacing:-0.02em; }
-.exp-role ul{ margin:14px 0 0; padding-left:0; list-style:none; display:grid; gap:8px; }
-.exp-role li{ position:relative; padding-left:20px; color:var(--muted); font-size:15px; }
-.exp-role li::before{ content:""; position:absolute; left:2px; top:10px; width:6px; height:6px; border-radius:2px; background:var(--accent); transform:rotate(45deg); }
-.exp-badge{ display:inline-block; margin-top:12px; font-family:var(--mono); font-size:11px; letter-spacing:0.04em; color:var(--accent-ink); border:1px dashed var(--line-strong); padding:5px 10px; border-radius:6px; }
-@media(max-width:680px){ .exp-row{ grid-template-columns:1fr; gap:14px; } }
-.lead-serv{ margin-top:56px; }
-.lead-serv > h3{ font-size:13px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.1em; font-weight:500; color:var(--accent-ink); margin-bottom:6px; }
-.lead-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0 48px; }
-.lead-item{ display:flex; flex-direction:column; gap:3px; padding:16px 0; border-top:1px solid var(--line); }
-.lead-item .role{ font-weight:600; font-size:16px; letter-spacing:-0.01em; }
-.lead-item .org{ color:var(--muted); font-size:14px; }
-@media(max-width:680px){ .lead-grid{ grid-template-columns:1fr; } }
-
-/* ---------- RESEARCH ---------- */
-.research{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:clamp(20px,2.4vw,28px); }
-.pubs{ margin-top:56px; }
-.pubs > h3{ font-size:13px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-ink); margin-bottom:4px; }
-.pub-item{ padding:22px 0; border-top:1px solid var(--line); display:grid; grid-template-columns:150px 1fr; gap:24px; align-items:baseline; }
-.pub-item:last-child{ border-bottom:1px solid var(--line); }
-.pub-item .ptype{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-ink); }
-.pub-item .ptitle{ font-size:16px; letter-spacing:-0.01em; font-weight:600; }
-.pub-item .pmeta{ color:var(--muted); font-size:14px; margin-top:5px; }
-@media(max-width:600px){ .pub-item{ grid-template-columns:1fr; gap:8px; } }
-.rcard{ border:1px solid var(--line); border-radius:12px; padding:30px; background:var(--card); display:flex; flex-direction:column; }
-.rcard .rcats{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--faint); }
-.rcard .rcats span{ border:1px solid var(--line); padding:4px 9px; border-radius:100px; }
-.rcard h3{ font-size:24px; letter-spacing:-0.02em; margin-bottom:12px; }
-.rcard .rimg{ margin:-30px -30px 24px; border-bottom:1px solid var(--line); aspect-ratio:16/10; overflow:hidden; background:var(--surface); }
-.rcard .rimg img{ width:100%; height:100%; object-fit:cover; }
-.rcard p{ color:var(--muted); font-size:15.5px; }
-.rcard .rfoot{ margin-top:auto; padding-top:22px; }
-.rcard .rtech{ display:flex; flex-wrap:wrap; gap:7px 14px; font-family:var(--mono); font-size:11.5px; color:var(--faint); margin-bottom:14px; }
-.rcard .rwhere{ font-size:13.5px; color:var(--faint); border-top:1px solid var(--line); padding-top:14px; }
-.rcard .rpub{ display:inline-block; margin-bottom:14px; font-family:var(--mono); font-size:11px; color:var(--accent-ink); background:color-mix(in oklab, var(--accent) 12%, transparent); padding:5px 10px; border-radius:6px; }
-@media(max-width:720px){ .research{ grid-template-columns:1fr; } }
-
-/* ---------- SKILLS ---------- */
-.skills{ display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:clamp(22px,2.6vw,36px); }
-.skill-col h4{ font-size:13px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-ink); padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--line); }
-.skill-col ul{ list-style:none; margin:0; padding:0; display:grid; gap:11px; }
-.skill-col li{ font-size:15px; color:var(--muted); }
-@media(max-width:780px){ .skills{ grid-template-columns:repeat(2,1fr); gap:28px; } }
-@media(max-width:440px){ .skills{ grid-template-columns:1fr; } }
-
-/* ---------- HOBBIES ---------- */
-.hobbies{ display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(16px,2.4vw,26px); }
-.art-block{ margin-bottom:52px; }
-.art-head{ display:flex; align-items:baseline; justify-content:space-between; gap:20px; margin-bottom:22px; }
-.art-head h3{ font-size:22px; letter-spacing:-0.02em; }
-.art-head p{ color:var(--muted); font-size:15px; max-width:42ch; text-align:right; }
-.art-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-.art-grid figure{ margin:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); }
-.art-grid img{ width:100%; aspect-ratio:3/4; object-fit:cover; display:block; transition:transform .5s; }
-.art-grid figure:hover img{ transform:scale(1.04); }
-@media(max-width:680px){ .art-grid{ grid-template-columns:1fr 1fr; } .art-head p{ display:none; } }
-@media(max-width:430px){ .art-grid{ grid-template-columns:1fr; } }
-.hob{ border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); }
-.hob-img{ aspect-ratio:4/3; overflow:hidden; background:var(--surface); }
-.hob-img img{ width:100%; height:100%; object-fit:cover; filter:grayscale(0.1); transition:transform .5s; }
-.hob:hover .hob-img img{ transform:scale(1.05); }
-.hob-body{ padding:20px 22px 24px; }
-.hob-body h3{ font-size:18px; margin-bottom:8px; letter-spacing:-0.01em; }
-.hob-body p{ color:var(--muted); font-size:14.5px; }
-@media(max-width:760px){ .hobbies{ grid-template-columns:1fr; } }
-
-/* ---------- CONTACT ---------- */
-.contact{ border-top:1px solid var(--line); }
-.contact-min{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:22px; padding:clamp(20px,4vw,48px) 0; }
-.contact-email{ font-size:clamp(30px,5.5vw,60px); letter-spacing:-0.035em; font-weight:600; line-height:1; }
-.contact-email:hover{ color:var(--accent-ink); }
-.contact-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:14px 30px; font-family:var(--mono); font-size:13px; letter-spacing:0.03em; color:var(--muted); }
-.contact-links a:hover{ color:var(--accent-ink); }
-
-/* ---------- FOOTER ---------- */
-.foot{ border-top:1px solid var(--line); padding:36px 0; }
-.foot-inner{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; color:var(--faint); letter-spacing:0.02em; }
-.foot-inner a:hover{ color:var(--accent-ink); }
-
-/* reveal */
-.reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-.reveal.in{ opacity:1; transform:none; }
-@media(prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; } }
-
-/* ── Touch devices: disable hover-only video overlays ── */
-@media(hover:none){ .proj-vid{ opacity:1; } }
-
-/* ── Mobile compact pass (≤640px) ── */
-@media(max-width:640px){
-  /* hero */
-  .hero{ padding-top:clamp(32px,7vw,56px); padding-bottom:clamp(24px,5vw,40px); }
-  .hero-sub{ font-size:15px; }
-  .hero-actions{ margin-top:20px; gap:10px; }
-  .btn{ padding:10px 18px; font-size:14px; }
-  .hero-social{ margin-top:20px; }
-
-  /* sections */
-  .sec{ padding:clamp(28px,6vw,44px) 0; }
-  .sec-head{ margin-bottom:20px; padding-bottom:14px; }
-
-  /* projects — keep 2 columns, compact cards */
-  .projects{ grid-template-columns:1fr 1fr; gap:10px; }
-  .proj-img{ aspect-ratio:3/2; }
-  .proj-body{ padding:10px 11px 12px; }
-  .proj-cats{ margin-bottom:6px; gap:4px; }
-  .proj-cats span{ font-size:8px; padding:2px 6px; }
-  .proj h3{ font-size:13px; margin-bottom:4px; }
-  .proj p{ font-size:12px; line-height:1.4; }
-  .proj-tech{ display:none; }
-  .proj-link{ margin-top:8px; font-size:11.5px; }
-
-  /* research cards */
-  .rcard{ padding:18px; }
-  .rcard .rimg{ margin:-18px -18px 16px; }
-  .rcard h3{ font-size:18px; }
-  .rcard p{ font-size:14px; }
-
-  /* publications */
-  .pub-item{ padding:10px 0; }
-  .pub-item .ptitle{ font-size:14px; }
-  .pub-item .pmeta{ font-size:12px; margin-top:3px; }
-
-  /* experience */
-  .exp-row{ padding:15px 0; }
-  .exp-role h3{ font-size:17px; }
-  .exp-role li{ font-size:13.5px; }
-  .exp-role ul{ gap:5px; }
-
-  /* skills — accordion on mobile */
-  .skills{ grid-template-columns:1fr; gap:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-  .skill-col{ border-bottom:1px solid var(--line); padding:0; }
-  .skill-col:last-child{ border-bottom:none; }
-  .skill-col h4{ padding:13px 16px; margin:0; border-bottom:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
-  .skill-col h4::after{ content:"+"; font-size:16px; color:var(--faint); font-weight:400; font-family:var(--sans); transition:transform .2s; }
-  .skill-col.sk-open h4::after{ transform:rotate(45deg); }
-  .skill-col ul{ display:none; padding:2px 16px 14px; gap:8px; }
-  .skill-col.sk-open ul{ display:grid; }
-  .skill-col li{ font-size:13.5px; }
-
-  /* hobbies */
-  .art-block{ margin-bottom:28px; }
-  .hob-body{ padding:13px 15px 15px; }
-  .hob-body h3{ font-size:15px; }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/home.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script src="js/home.js" defer></script>
 </head>
 <body>
 
-<!-- NAV -->
 <nav class="nav">
   <div class="wrap nav-inner">
     <a href="#hero" class="brand">Pranay&nbsp;<b>KC</b></a>
     <div class="nav-links" id="navLinks">
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">Education</a>
-      <a href="#skills">Skills</a>
-      <button class="theme-btn" id="themeBtn" onclick="toggleIndexTheme()" aria-label="Toggle dark/light mode">☾</button>
+      <a href="#background">Background</a>
+      <a href="#beyond">Beyond</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark/light mode">☾</button>
       <a href="KC_Pranay_CV.pdf" target="_blank" rel="noopener" class="nav-cta">CV →</a>
     </div>
-    <button class="nav-burger" id="navBurger" aria-label="Open navigation">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="nav-burger" id="navBurger" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<!-- HERO -->
 <header class="hero" id="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="hello">Robotics &amp; Controls Engineer · Newark, NJ</div>
       <h1>Pranay&nbsp;KC<span class="light">.</span></h1>
-      <p class="hero-role">I build intelligent hardware.</p>
-      <p class="hero-sub">Embedded systems, control theory, and multi-robot coordination — from control loops and custom hardware to algorithms for autonomous swarms.</p>
+      <p class="hero-role">
+        <span class="sr">I build swarm robots, vision docking, VTOL drones, and control loops.</span>
+        <span aria-hidden="true">I build</span>
+        <span class="flaps" aria-hidden="true" data-words="swarm robots|vision docking|VTOL drones|control loops">swarm robots</span>
+      </p>
+      <p class="hero-sub">Electrical engineering student at NJIT, on the accelerated B.S./M.S. track in control systems. I research robots that coordinate, sense, and dock on small hardware.</p>
       <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View projects <span class="arr">↗</span></a>
-        <a href="#contact" class="btn btn-ghost">Get in touch</a>
-      </div>
-      <div class="hero-social">
-        <a href="https://github.com/Pranay-KC10" target="_blank" rel="noopener">GITHUB</a>
-        <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank" rel="noopener">LINKEDIN</a>
-        <a href="https://mail.google.com/mail/?view=cm&to=pranayrajkc@gmail.com" target="_blank" rel="noopener">EMAIL</a>
-      </div>
-      <div class="hero-about">
-        <div><div class="k">Currently</div><div class="v">Swarm Robotics Lab</div></div>
-        <div><div class="k">Degree</div><div class="v">B.S. EE + Accel. M.S.</div></div>
-        <div><div class="k">University</div><div class="v">NJIT · 2027</div></div>
-        <div><div class="k">Honours</div><div class="v">Dean's List · HKN</div></div>
+        <a href="#research" class="btn btn-primary">See my research <span class="arr">↓</span></a>
+        <a href="KC_Pranay_CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Read my CV</a>
       </div>
     </div>
-    <div class="portrait">
-      <div class="frame">
-        <img src="assets/images/profile.jpg" alt="Pranay KC" loading="eager" />
-      </div>
-      <div class="tag">EE + Accel. M.S. @ <b>NJIT</b><br>Control Systems track</div>
-    </div>
+    <img class="portrait" src="assets/images/profile-hero.webp" width="960" height="1200" alt="Pranay KC" fetchpriority="high" />
   </div>
 </header>
 
-<!-- STRIP -->
-<div class="strip" aria-hidden="true">
-  <div class="strip-inner">
-    <span><b>Distributed Control</b> · Swarm Robotics · <b>PID Control</b> · Kalman Filtering · <b>MILP Optimization</b> · STM32 · <b>Embedded Systems</b> · Sensor Fusion · <b>VHDL / RTL</b> · Computer Vision · </span>
-    <span><b>Distributed Control</b> · Swarm Robotics · <b>PID Control</b> · Kalman Filtering · <b>MILP Optimization</b> · STM32 · <b>Embedded Systems</b> · Sensor Fusion · <b>VHDL / RTL</b> · Computer Vision · </span>
-  </div>
-</div>
-
+<main>
 <!-- RESEARCH -->
-<section class="sec" id="research" style="background:var(--surface); border-block:1px solid var(--line);">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="kicker"><span class="num">01</span> &nbsp;Research</div>
-        <h2 style="margin-top:14px">Academic Work</h2>
-      </div>
-      <p class="lead">Multi-robot systems, distributed control, and space physics.</p>
+<section id="research">
+  <div class="interests">
+    <canvas id="swarm" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 class="sr">Research interests</h2>
+      <p>Decentralized coordination and control for multi-robot and swarm systems.</p>
+      <p>Embedded perception and control for autonomous robots under hardware constraints.</p>
     </div>
+  </div>
 
-    <div class="research">
-      <div class="rcard reveal">
-        <div class="rimg"><img src="assets/images/research-battery-poster.jpg" alt="Battery-Aware Dynamic Topology Optimization research poster" loading="lazy" /></div>
-        <div class="rcats"><span>Network Optimization</span><span>Multi-Robot</span><span>MILP</span></div>
-        <h3>Battery-Aware Network Reconfiguration</h3>
-        <p>Battery-aware topology optimization for multi-robot communication networks — GeoSteiner-based MILP models under connectivity and energy constraints.</p>
-        <div class="rfoot">
-          <span class="rpub">Published — IISE Conference &amp; Expo 2026</span>
-          <div class="rtech"><span>MILP</span><span>GeoSteiner</span><span>Optimization</span><span>Python</span></div>
-          <div class="rwhere">NJIT · Prof. SangWoo Park</div>
-        </div>
+  <div class="wrap lab">
+    <h2 class="big reveal">Research</h2>
+    <div class="lab-grid">
+      <div class="lab-view">
+        <div class="stage"><canvas aria-hidden="true"></canvas><div class="labels" aria-hidden="true"></div></div>
+        <small class="lab-note">Replay of a recorded run of my RAPID simulation. Taller tiles mean higher demand, and cargo climbs toward it.</small>
       </div>
-
-      <div class="rcard reveal">
-        <div class="rcats"><span>Swarm Robotics</span><span>Hardware</span><span>CAD</span></div>
-        <h3>Modular Swarm Robotics Platform</h3>
-        <p>A modular swarm robotics platform for physically reconfigurable path formation — electronics integration, CAD enclosure design, and rapid prototyping.</p>
-        <div class="rfoot">
-          <div class="rtech"><span>Embedded</span><span>CAD</span><span>Mechatronics</span><span>Prototyping</span></div>
-          <div class="rwhere">NJIT · Prof. Petras Swissler</div>
-        </div>
-      </div>
-
-      <div class="rcard reveal">
-        <div class="rcats"><span>Space Physics</span><span>Signal Detection</span><span>Python</span></div>
-        <h3>STEVE Atmospheric Signature Detection</h3>
-        <p>Processed 2,432 days of PFISR radar data for ionospheric plasma parameters, with a profile-fitting algorithm to detect STEVE-like signatures.</p>
-        <div class="rfoot">
-          <span class="rpub">Co-author — AGU Fall Meeting 2025</span>
-          <div class="rtech"><span>Python</span><span>NumPy</span><span>Signal Processing</span><span>h5py</span></div>
-          <div class="rwhere">NJIT · Prof. Lindsay Goodwin Lab</div>
-        </div>
+      <div class="lab-list">
+        <article data-note="Replay of a recorded run of my RAPID simulation. Taller tiles mean higher demand, and cargo climbs toward it." class="open">
+          <h3><button type="button" aria-expanded="true">Slime-mold routing for swarms</button></h3>
+          <p class="meta">Prof. Simon Garnier’s Swarm Robotics Lab, Sept. 2026 to present</p>
+          <div class="more"><ul>
+            <li>Developing a Python simulation of RAPID, a slime-mold-inspired routing algorithm where agents move cargo using only local demand signals.</li>
+            <li>Built a framework to test how agent speed, population, and noise affect routing under heavy traffic.</li>
+          </ul></div>
+        </article>
+        <article data-note="3D model based on footage from the lab. The inset is a render of what the moving robot’s camera sees.">
+          <h3><button type="button" aria-expanded="false">Robots that dock by sight</button></h3>
+          <p class="meta">Prof. Petras Swissler’s Innovative Robotics Lab, May 2026 to present</p>
+          <div class="more"><ul>
+            <li>Built a single-camera AprilTag docking system on an ESP32-S3 and Pololu 3pi+, reaching under 1&nbsp;cm alignment error in successful trials.</li>
+            <li>Redesigned the controller to tolerate noisy pose estimates.</li>
+            <li>Debugged PCBs and diagnosed a CAN-bus fault for modular self-assembling robots, then verified the revised board.</li>
+          </ul></div>
+        </article>
+        <article data-note="Replay of my simulator: 49 robots link 10 batteries to a charger and rebuild the network as charge changes.">
+          <h3><button type="button" aria-expanded="false">Battery-aware robot networks</button></h3>
+          <p class="meta">Prof. SangWoo Park, Dynamic Network Optimization, May 2025 to May 2026</p>
+          <div class="more"><ul>
+            <li>Developed MILP-based topology reconfiguration for battery-powered robot networks under energy limits.</li>
+            <li>Cut reconfiguration cost by 72% in simulation without depleting any battery. First-author IISE 2026 paper.</li>
+            <li>Extended the algorithm to handle obstacles using GeoSteiner, supporting a follow-up journal paper.</li>
+          </ul></div>
+        </article>
       </div>
     </div>
 
     <div class="pubs reveal">
-      <h3>Publications &amp; Presentations</h3>
-      <div class="pub-item">
-        <div class="ptype">Publication · 2026</div>
-        <div>
-          <div class="ptitle">Optimal Reconfiguration of Distributed Battery Networks Under Connectivity and Energy Constraints</div>
-          <div class="pmeta">P. KC, A. Taghieh, M. A. Palacios, M. Rashidioun, P. Swissler, S.-W. Park · Proc. IISE Annual Conference &amp; Expo, 2026</div>
-        </div>
+      <h2>Publications and presentations</h2>
+      <div class="proof">
+        <button type="button" data-full="assets/images/web/iise-2026.webp" data-cap="My slides in the hall at the IISE Annual Conference &amp; Expo, 2026"><img src="assets/images/web/small/iise-2026.webp" alt="A laptop showing the title slide of the battery network paper, in a conference hall lit blue" loading="lazy" /></button>
+        <button type="button" data-full="assets/images/web/iise-badge.webp" data-cap="Student speaker at the IISE Annual Conference &amp; Expo, 2026"><img src="assets/images/web/small/iise-badge-thumb.webp" alt="Conference badge for Pranay KC with student and speaker ribbons" loading="lazy" /></button>
+        <span>At the IISE Annual Conference, 2026</span>
       </div>
-      <div class="pub-item">
-        <div class="ptype">Poster · AGU 2025</div>
-        <div>
-          <div class="ptitle">Investigating Magnetosphere–Ionosphere Coupling During STEVE and STEVE-like Events</div>
-          <div class="pmeta">L. V. Goodwin, S. Derghazarian, P. KC, et al. · AGU Fall Meeting 2025, SA22A-04</div>
-        </div>
-      </div>
-      <div class="pub-item">
-        <div class="ptype">Finalist · 2026</div>
-        <div>
-          <div class="ptitle">Battery-Aware Dynamic Topology Optimization for Distributed Robotic Networks</div>
-          <div class="pmeta">P. KC · Dana Knox Research Showcase, NJIT, 2026</div>
-        </div>
-      </div>
-      <div class="pub-item">
-        <div class="ptype">Poster · 2025</div>
-        <div>
-          <div class="ptitle">Design of a Low-Cost Mobile RF Coverage Mapping Robot using PIFA</div>
-          <div class="pmeta">P. KC · IEEE-APS Student Body Inauguration, NJIT, 2025</div>
-        </div>
-      </div>
+      <ol>
+        <li><b>Optimal Reconfiguration of Distributed Battery Networks Under Connectivity and Energy Constraints</b>
+          <span><strong>Pranay KC</strong>, Amin Taghieh, Maria Angel Palacios, Mohammadali Rashidioun, Petras Swissler, SangWoo Park. Conference paper, Proc. IISE Annual Conference &amp; Expo, pp. 299–304, 2026. DOI 10.21872/2026IISE_15835</span></li>
+        <li><b>Dynamic reconfiguration in resource-constrained self-assembling power delivery networks</b>
+          <span>M. Rashidioun, <strong>P. KC</strong>, S. Park, P. Swissler. Journal paper, in preparation.</span></li>
+        <li><b>Battery-Aware Dynamic Topology Optimization for Distributed Robotic Networks</b>
+          <span><strong>Pranay KC</strong>. Poster, Dana Knox Research Showcase, NJIT, 2026.</span></li>
+      </ol>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
-<section class="sec" id="projects">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="kicker"><span class="num">02</span> &nbsp;Projects</div>
-        <h2 style="margin-top:14px">Selected Projects</h2>
+<div id="projects">
+
+<!-- DRONE -->
+<section id="drone" aria-label="Autonomous RSSI data collection drone">
+  <div class="drone-stage">
+    <img class="drone-poster" src="assets/images/drone-poster.webp" width="1058" height="597" alt="Exploded view of the drone airframe" loading="lazy" />
+    <canvas aria-hidden="true"></canvas>
+    <div class="labels" aria-hidden="true"></div>
+    <div class="wrap stage-copy">
+      <div class="cap drone-cap on">
+        <h2>A drone that maps wireless signal</h2>
+        <p>My senior capstone, started February 2026. A VTOL aircraft that flies its own survey and maps signal strength in 3D. I lead software and mechanical.</p>
+        <button type="button" class="btn btn-primary still-only" data-sheet="drone">Details</button>
       </div>
-      <p class="lead">Controls, embedded systems, and perception.</p>
-    </div>
-
-    <div class="projects">
-      <a class="proj reveal" href="project-drone.html">
-        <div class="proj-img" style="background:var(--surface);position:relative;">
-          <model-viewer src="assets/models/drone-assembly.glb" alt="Partially assembled VTOL drone"
-            auto-rotate auto-rotate-delay="0" rotation-per-second="25deg"
-            environment-image="neutral" shadow-intensity="0.6" exposure="1.1"
-            style="width:100%;height:100%;background:transparent;--poster-color:transparent;"
-            loading="lazy"></model-viewer>
-          <span style="position:absolute;top:12px;left:12px;z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;padding:4px 10px;border-radius:100px;background:color-mix(in oklab,var(--card) 85%,transparent);border:1px solid var(--line-strong);color:var(--muted);backdrop-filter:blur(6px);">🚧 In progress</span>
-        </div>
-        <div class="proj-body">
-          <div class="proj-cats"><span>Senior Capstone</span><span>Drone</span><span>Autonomy</span></div>
-          <h3>Autonomous RSSI Mapping Drone</h3>
-          <p>Autonomous VTOL drone that maps 3D wireless signal coverage over MAVLink/LoRa.</p>
-          <div class="proj-tech"><span>VTOL</span><span>MAVLink</span><span>LoRa</span><span>Path Planning</span></div>
-          <span class="proj-link">View case study <span class="arr">↗</span></span>
-        </div>
-      </a>
-
-      <a class="proj reveal" href="project-rf-robot.html">
-        <div class="proj-img"><img src="assets/images/project-rf-robot.jpg" alt="Pranay with the RF Coverage Mapping Robot and IEEE AP-S poster" loading="lazy" /></div>
-        <div class="proj-body">
-          <div class="proj-cats"><span>Robotics</span><span>RF</span><span>Controls</span></div>
-          <h3>Low-Cost RF Coverage Mapping Robot</h3>
-          <p>Self-balancing robot mapping WiFi signal strength with a custom 2.4&nbsp;GHz PIFA antenna.</p>
-          <div class="proj-tech"><span>ESP32</span><span>C</span><span>EKF / PID</span><span>PIFA Antenna</span></div>
-          <span class="proj-link">View case study <span class="arr">↗</span></span>
-        </div>
-      </a>
-
-      <a class="proj reveal" href="project-chess.html">
-        <div class="proj-img">
-          <img src="assets/images/project-chess.jpg" alt="Smart chess analysis board" loading="lazy" />
-          <video class="proj-vid" loop playsinline muted preload="metadata">
-            <source src="assets/images/projects/chess-demo.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="proj-body">
-          <div class="proj-cats"><span>Hackathon</span><span>Embedded</span><span>Linear Algebra</span></div>
-          <h3>Smart Chess Analysis Board</h3>
-          <p>Reads piece positions in real time and suggests the best move using on-board Stockfish.</p>
-          <div class="proj-tech"><span>Raspberry Pi 5</span><span>Stockfish</span><span>Matrix Scanning</span><span>ESP32</span></div>
-          <span class="proj-link">View case study <span class="arr">↗</span></span>
-        </div>
-      </a>
-
-      <a class="proj reveal" href="project-tracking-camera.html">
-        <div class="proj-img"><img src="assets/images/projects/object-tracking-demo.gif" alt="Object Tracking Camera System" loading="lazy" /></div>
-        <div class="proj-body">
-          <div class="proj-cats"><span>Raspberry Pi</span><span>Computer Vision</span></div>
-          <h3>Object-Tracking Camera System</h3>
-          <p>Pan-tilt camera that locks onto and follows any detected object in real time.</p>
-          <div class="proj-tech"><span>Raspberry Pi 5</span><span>OpenCV</span><span>PWM</span><span>IMX708</span></div>
-          <span class="proj-link">View case study <span class="arr">↗</span></span>
-        </div>
-      </a>
-
-      <a class="proj reveal" href="project-amplifier.html">
-        <div class="proj-img">
-          <img src="assets/images/projects/class-d-amp.png" alt="Stereo Class D Amplifier PCB" loading="lazy" />
-          <video class="proj-vid" loop playsinline muted preload="metadata">
-            <source src="assets/images/projects/class-d-amp-demo.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="proj-body">
-          <div class="proj-cats"><span>PCB Design</span><span>Analog</span></div>
-          <h3>Stereo Class D Power Amplifier</h3>
-          <p>Custom KiCad PCB for a high-efficiency stereo Class&nbsp;D amp — PWM switching with LC output filtering.</p>
-          <div class="proj-tech"><span>KiCad</span><span>PWM</span><span>LC Filter</span><span>SMD</span></div>
-          <span class="proj-link">View case study <span class="arr">↗</span></span>
-        </div>
-      </a>
-
-      <a class="proj reveal" href="project-kitchen-guardian.html">
-        <div class="proj-img"><img src="assets/images/projects/kitchen-guardian.png" alt="Kitchen Guardian AI object detection demo" loading="lazy" /></div>
-        <div class="proj-body">
-          <div class="proj-cats"><span>Computer Vision</span><span>AI / ML</span><span>Python</span></div>
-          <h3>Kitchen Guardian AI</h3>
-          <p>Real-time YOLO object detection monitoring kitchen hazards in live video.</p>
-          <div class="proj-tech"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>NumPy</span></div>
-          <span class="proj-link">View case study <span class="arr">↗</span></span>
-        </div>
-      </a>
-    </div>
-
-    <div style="margin-top:40px" class="reveal">
-      <a href="https://github.com/Pranay-KC10" target="_blank" rel="noopener" class="btn btn-ghost">View all on GitHub <span class="arr">↗</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="sec" id="experience">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="kicker"><span class="num">03</span> &nbsp;Experience</div>
-        <h2 style="margin-top:14px">Where I've Worked</h2>
-      </div>
-      <p class="lead">Research and teaching across robotics, controls, and physics.</p>
-    </div>
-
-    <div class="exp">
-      <div class="exp-row reveal">
-        <div>
-          <div class="exp-when">May 2026 — Present</div>
-          <div class="exp-org">NJIT · Prof. Petras Swissler Lab — Swarm Robotics</div>
-        </div>
-        <div class="exp-role">
-          <h3>Full-Time Undergraduate Research Assistant</h3>
-          <ul>
-            <li>Developing a modular swarm robotics platform for reconfigurable path formation.</li>
-            <li>Leading electronics integration, CAD enclosure design, and hardware prototyping.</li>
-          </ul>
+      <div class="cap drone-cap">
+        <h2>3D-printed, piece by piece</h2>
+        <p>I built the airframe and payloads. The frame is a Flightory Super Stingray printed in lightweight LW-PLA.</p>
+        <div class="proof">
+          <button type="button" data-full="assets/images/web/drone-bench.webp" data-cap="The real aircraft on the bench, with our circuit board wired in"><img src="assets/images/web/small/drone-bench.webp" alt="The white drone airframe on a workbench, its electronics bay open and wired to a green circuit board" loading="lazy" /></button>
+          <button type="button" data-full="assets/images/web/drone-airframe.webp" data-cap="The printed airframe with its carbon booms fitted"><img src="assets/images/web/small/drone-airframe.webp" alt="The finished white airframe on a table, seen from behind and above" loading="lazy" /></button>
+          <span>Photos of the real build</span>
         </div>
       </div>
-
-      <div class="exp-row reveal">
-        <div>
-          <div class="exp-when">May 2025 — Present</div>
-          <div class="exp-org">NJIT · Prof. SangWoo Park — Dynamic Network Optimization</div>
-        </div>
-        <div class="exp-role">
-          <h3>Undergraduate Research Assistant</h3>
-          <ul>
-            <li>Battery-aware topology optimization for multi-robot communication networks.</li>
-            <li>Built GeoSteiner-based MILP models for constrained network reconfiguration.</li>
-          </ul>
-          <span class="exp-badge">Published — IISE Conference &amp; Expo 2026</span>
-        </div>
-      </div>
-
-      <div class="exp-row reveal">
-        <div>
-          <div class="exp-when">May 2024 — Aug 2025</div>
-          <div class="exp-org">NJIT · Prof. Lindsay Goodwin Lab — Space Physics</div>
-        </div>
-        <div class="exp-role">
-          <h3>Undergraduate Researcher</h3>
-          <ul>
-            <li>Processed 2,432 days of PFISR radar data for ionospheric plasma parameters.</li>
-            <li>Built a profile-fitting algorithm to detect STEVE-like signatures.</li>
-          </ul>
-          <span class="exp-badge">Poster — AGU Fall Meeting 2025</span>
-        </div>
-      </div>
-
-      <div class="exp-row reveal">
-        <div>
-          <div class="exp-when">Sep 2024 — Feb 2026</div>
-          <div class="exp-org">NJIT · Dept. of Physics</div>
-        </div>
-        <div class="exp-role">
-          <h3>Physics Tutor</h3>
-          <ul>
-            <li>Tutored 150+ undergraduates in mechanics, E&amp;M, waves, and optics.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-row reveal">
-        <div>
-          <div class="exp-when">Ongoing</div>
-          <div class="exp-org">NJIT</div>
-        </div>
-        <div class="exp-role">
-          <h3>Tutor — Digital Logic Design &amp; Machine Learning</h3>
-          <ul>
-            <li>Support students in digital logic design and applied machine learning coursework.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="lead-serv reveal">
-      <h3>Leadership &amp; Service</h3>
-      <div class="lead-grid">
-        <div class="lead-item"><span class="role">Vice President</span><span class="org">IEEE Antennas &amp; Propagation Society, NJIT</span></div>
-        <div class="lead-item"><span class="role">External Events Coordinator</span><span class="org">IEEE, NJIT</span></div>
-        <div class="lead-item"><span class="role">Founding President</span><span class="org">Nepal Student Association, NJIT</span></div>
-        <div class="lead-item"><span class="role">Member</span><span class="org">NJIT Solar Car — Battery Management System Team</span></div>
+      <div class="cap drone-cap">
+        <h2>Every reading gets a position</h2>
+        <p>I am implementing MAVLink and LoRa telemetry, Wi-Fi data transfer, and the ground station that plans each path.</p>
+        <button type="button" class="btn btn-primary" data-sheet="drone">Details</button>
+        <small>Build in progress. The signal field shown is an illustration.</small>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section class="sec" id="about" style="background:var(--surface); border-block:1px solid var(--line);">
-  <div class="wrap">
-    <div class="kicker reveal"><span class="num">04</span> &nbsp;Education</div>
+<!-- ROBOT -->
+<section class="pj" data-scene="robot" aria-label="Low-cost RF coverage mapping robot">
+  <div class="stage"><canvas aria-hidden="true"></canvas><div class="labels" aria-hidden="true"></div></div>
+  <div class="wrap stage-copy">
+    <div class="cap">
+      <h2>A robot that balances and maps Wi-Fi</h2>
+      <p>An ESP32 and an IMU run Kalman-filtered PID in C, holding tilt error under 2°. A custom 2.4&nbsp;GHz PIFA antenna reads signal strength as it drives.</p>
+      <div class="acts">
+        <button type="button" class="btn btn-primary take" aria-pressed="false">Take it apart</button>
+        <button type="button" class="btn btn-ghost" data-sheet="robot">Details</button>
+      </div>
+      <div class="proof">
+        <button type="button" data-full="assets/images/web/rf-robot.webp" data-cap="The real robot during the build"><img src="assets/images/web/small/rf-robot.webp" alt="The real robot, held in one hand during the build" loading="lazy" /></button>
+        <button type="button" data-full="assets/images/web/rf-poster.webp" data-cap="Presenting the robot at the IEEE AP-S poster competition, NJIT, 2025"><img src="assets/images/web/small/rf-poster.webp" alt="Pranay holding the robot beside the research poster" loading="lazy" /></button>
+        <span>Photos of the real build</span>
+      </div>
+      <small>3D model recreated from photos. Frame adapted from Mczapla’s self-balancing robot (CC BY-SA).</small>
+    </div>
+  </div>
+</section>
 
-    <div class="edu reveal" style="margin-top:28px;">
-      <div class="edu-head">
+<!-- CAMERA -->
+<section class="pj flip" data-scene="tracker" aria-label="Object-tracking camera system">
+  <div class="stage"><canvas aria-hidden="true"></canvas><div class="labels" aria-hidden="true"></div></div>
+  <div class="wrap stage-copy">
+    <div class="cap">
+      <h2>A camera that follows what it sees</h2>
+      <p>A Raspberry Pi 5 finds an object in each frame and steers two servos to keep it centred. <span class="mouse-only">Move your cursor and the model follows it.</span></p>
+      <div class="acts">
+        <button type="button" class="btn btn-primary take" aria-pressed="false">Take it apart</button>
+        <button type="button" class="btn btn-ghost" data-sheet="camera">Details</button>
+      </div>
+      <div class="proof">
+        <button type="button" data-full="assets/images/web/tracking-demo.webp" data-cap="The real camera panning to follow a target"><img src="assets/images/web/small/tracking-demo.webp" alt="The real pan-tilt camera moving" loading="lazy" /></button>
+        <button type="button" data-full="assets/images/web/tracking-result.webp" data-cap="Live detections from the tracker"><img src="assets/images/web/small/tracking-result.webp" alt="Screens showing detected objects with boxes" loading="lazy" /></button>
+        <span>Footage from the real build</span>
+      </div>
+      <small>3D model recreated from photos.</small>
+    </div>
+  </div>
+</section>
+
+<!-- CHESS -->
+<section class="pj" data-scene="chess" data-file="js/chess-scene.js" aria-label="Smart chess analysis board">
+  <div class="stage"><canvas aria-hidden="true"></canvas><div class="labels" aria-hidden="true"></div></div>
+  <div class="wrap stage-copy">
+    <div class="cap">
+      <h2>A chessboard that reads the game</h2>
+      <p>Built at the MakeNJIT hackathon. It works like a keyboard: aluminium strips run under every row and column, and a piece closes the circuit on its square.</p>
+      <div class="matrix" aria-hidden="true">
+        <div class="mx"></div>
         <div>
-          <h3>New Jersey Institute of Technology</h3>
-          <div class="sub">B.S. Electrical Engineering · Accelerated M.S. coursework · Control Systems track</div>
+          <b>What the board reads</b>
+          <span class="mx-read">Reading the board</span>
+          <em>New matrix minus old matrix gives the move.</em>
         </div>
-        <span class="yr">Class of 2027</span>
       </div>
-      <div class="edu-stats">
-        <div><div class="k">Track</div><div class="v">Control Systems</div></div>
-        <div><div class="k">Standing</div><div class="v">Dean's List · all sem.</div></div>
+      <div class="acts">
+        <button type="button" class="btn btn-primary take" aria-pressed="false">Take it apart</button>
+        <button type="button" class="btn btn-ghost" data-sheet="chess">Details</button>
       </div>
-      <div class="edu-honors"><b>Eta Kappa Nu</b> Honors Society</div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="sec" id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="kicker"><span class="num">05</span> &nbsp;Capabilities</div>
-        <h2 style="margin-top:14px">Technical Skills</h2>
-      </div>
-      <p class="lead">Tools and methods I reach for.</p>
-    </div>
-
-    <div class="skills">
-      <div class="skill-col reveal">
-        <h4>Programming</h4>
-        <ul><li>C / C++</li><li>Python</li><li>MATLAB</li><li>Bash</li><li>RISC-V Assembly</li><li>VHDL</li><li>RTL Design</li></ul>
-      </div>
-      <div class="skill-col reveal">
-        <h4>Robotics &amp; Control</h4>
-        <ul><li>PID Control</li><li>Kalman Filtering</li><li>Sensor Fusion</li><li>Motor Control</li><li>IMU Integration</li><li>Servo Control</li><li>Encoder Feedback</li></ul>
-      </div>
-      <div class="skill-col reveal">
-        <h4>Embedded &amp; Interfaces</h4>
-        <ul><li>ESP32</li><li>STM32 Nucleo F401RE</li><li>Raspberry Pi</li><li>GPIO</li><li>PWM</li><li>UART</li><li>CAN</li></ul>
-      </div>
-      <div class="skill-col reveal">
-        <h4>ML &amp; Perception</h4>
-        <ul><li>OpenCV</li><li>YOLOv8</li><li>NumPy / SciPy</li><li>pandas</li><li>h5py</li><li>Signal Processing</li></ul>
-      </div>
-      <div class="skill-col reveal">
-        <h4>Hardware</h4>
-        <ul><li>DC Motors &amp; Servos</li><li>Encoders</li><li>Motor Drivers</li><li>Oscilloscope</li><li>DMM</li><li>Soldering</li></ul>
-      </div>
-      <div class="skill-col reveal">
-        <h4>Tools &amp; Platforms</h4>
-        <ul><li>Git / Linux</li><li>KiCad</li><li>LTspice</li><li>Multisim</li><li>Simulink</li><li>AWR</li><li>LaTeX</li></ul>
+      <div class="proof">
+        <button type="button" data-full="assets/images/web/chess-board.webp" data-cap="The real board mid-game, with its Raspberry Pi and wiring"><img src="assets/images/web/small/chess-board.webp" alt="The real chessboard with red and orange pieces, foil on the squares, and its wiring in front" loading="lazy" /></button>
+        <button type="button" data-full="assets/images/web/chess.webp" data-cap="The real board being wired at the MakeNJIT hackathon"><img src="assets/images/web/small/chess.webp" alt="The real chessboard covered in jumper wires, beside its ESP32 breadboard" loading="lazy" /></button>
+        <span>3D model recreated from photos. The game shown is scripted.</span>
       </div>
     </div>
   </div>
 </section>
+</div>
 
-<!-- HOBBIES -->
-<section class="sec" id="beyond" style="background:var(--surface); border-block:1px solid var(--line);">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="kicker"><span class="num">06</span> &nbsp;Beyond Engineering</div>
-        <h2 style="margin-top:14px">The Other Side</h2>
-      </div>
-      <p class="lead">Where I recharge and find new ideas.</p>
-    </div>
+<!-- BACKGROUND -->
+<section id="background" class="wrap bg reveal">
+  <h2 class="sr">Education and skills</h2>
+  <p class="bg-edu"><b>B.S. in Electrical Engineering, NJIT.</b> Accelerated M.S. track in control systems, minor in Computer Engineering. GPA 3.85, May 2027.</p>
+  <p class="bg-skills">C, Python, MATLAB, ESP32, STM32, Raspberry Pi, PID and Kalman filtering, OpenCV, PCB bring-up, KiCad, Onshape, MILP.</p>
+</section>
 
-    <div class="art-block reveal">
-      <div class="art-head">
-        <h3>Pencil &amp; Ink</h3>
-      </div>
-      <div class="art-grid">
-        <figure><img src="assets/images/art-hands.jpg" alt="Graphite portrait — hands over a face" loading="lazy" /></figure>
-        <figure><img src="assets/images/art-portrait.jpg" alt="Ink portrait study of a bearded man" loading="lazy" /></figure>
-        <figure><img src="assets/images/art-surreal.jpg" alt="Surrealist ink composition with faces, spheres, and dragonflies" loading="lazy" /></figure>
-      </div>
-    </div>
-
-    <div class="hobbies">
-      <div class="hob reveal">
-        <div class="hob-img"><img src="assets/images/hiking.jpg" alt="Hiking on a frozen lake in winter" loading="lazy" /></div>
-        <div class="hob-body"><h3>Hiking &amp; the Outdoors</h3></div>
-      </div>
-      <div class="hob reveal">
-        <div class="hob-img"><img src="assets/images/hobbies/badminton.jpg" alt="Badminton" loading="lazy" /></div>
-        <div class="hob-body"><h3>Badminton</h3></div>
-      </div>
+<!-- BEYOND: plays like a short film, one screen tall -->
+<section id="beyond" class="film" aria-label="Interests outside the lab">
+  <div class="shot on" data-cue="0" style="--pos:42% 34%"><img src="assets/images/web/trail.webp" srcset="assets/images/web/small/trail.webp 1000w, assets/images/web/trail.webp 1920w" sizes="max(100vw, 133vh)" alt="Selfie on a mountain trail in an orange hood and headphones, looking up the slope" loading="lazy" /></div>
+  <div class="shot" data-cue="0" style="--pos:46% 70%"><img src="assets/images/web/hillside.webp" srcset="assets/images/web/small/hillside.webp 1000w, assets/images/web/hillside.webp 1920w" sizes="max(100vw, 80vh)" alt="Sitting on a mountainside in an orange jacket and backpack, facing the ridge" loading="lazy" /></div>
+  <div class="shot" data-cue="0" style="--pos:50% 62%"><img src="assets/images/web/hiking.webp" srcset="assets/images/web/small/hiking.webp 1000w, assets/images/web/hiking.webp 1600w" sizes="max(100vw, 133vh)" alt="Pranay hiking beside a frozen lake" loading="lazy" /></div>
+  <div class="shot" data-cue="1" style="--pos:50% 58%"><img src="assets/images/web/biking.webp" srcset="assets/images/web/small/biking.webp 1000w, assets/images/web/biking.webp 1446w" sizes="max(100vw, 75vh)" alt="Pranay cycling along a tree-lined path" loading="lazy" /></div>
+  <div class="shot" data-cue="2" style="--pos:60% 40%; --lit:1.35"><img src="assets/images/web/badminton-swing.webp" srcset="assets/images/web/small/badminton-swing.webp 1000w, assets/images/web/badminton-swing.webp 1920w" sizes="max(100vw, 178vh)" alt="Mid-swing on a badminton court, seen from behind, with the NJIT logo in the background" loading="lazy" /></div>
+  <div class="shot" data-cue="2" style="--pos:50% 22%"><img src="assets/images/web/badminton.webp" srcset="assets/images/web/small/badminton.webp 1000w, assets/images/web/badminton.webp 1920w" sizes="max(100vw, 150vh)" alt="Pranay with a badminton medal" loading="lazy" /></div>
+  <div class="shot art" data-cue="3">
+    <img src="assets/images/web/art-hands.webp" alt="Graphite portrait of hands over a face" loading="lazy" />
+    <img src="assets/images/web/art-portrait.webp" alt="Ink portrait of a bearded man" loading="lazy" />
+    <img src="assets/images/web/art-surreal.webp" alt="Surreal ink drawing of faces, spheres, and dragonflies" loading="lazy" />
+    <img src="assets/images/web/sketch-1.webp" alt="Ink drawing of a man pulling at his face" loading="lazy" />
+  </div>
+  <div class="film-ui wrap">
+    <h2 class="film-title" aria-live="off">Hiking</h2>
+    <div class="reel">
+      <button type="button" aria-pressed="true">Hiking</button>
+      <button type="button" aria-pressed="false">Biking</button>
+      <button type="button" aria-pressed="false">Badminton</button>
+      <button type="button" aria-pressed="false">Drawing</button>
+      <button type="button" class="hold" aria-pressed="false">Pause</button>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="sec contact" id="contact">
+<section class="contact" id="contact">
   <div class="wrap">
-    <div class="contact-min reveal">
-      <div class="kicker"><span class="num">07</span> &nbsp;Contact</div>
-      <a class="contact-email" href="https://mail.google.com/mail/?view=cm&to=pranayrajkc@gmail.com" target="_blank" rel="noopener">pranayrajkc@gmail.com</a>
-      <div class="contact-links">
-        <a href="tel:+18624235446">862-423-5446</a>
-        <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/Pranay-KC10" target="_blank" rel="noopener">GitHub</a>
-        <a href="Pranay_KC_CV.pdf" target="_blank" rel="noopener">CV</a>
-      </div>
+    <a class="contact-email" href="https://mail.google.com/mail/?view=cm&to=pranayrajkc@gmail.com" target="_blank" rel="noopener">pranayrajkc@gmail.com</a>
+    <button type="button" class="copy-email" data-email="pranayrajkc@gmail.com">
+      <span class="ic" aria-hidden="true">
+        <svg class="cp" viewBox="0 0 18 18"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h1"/></svg>
+        <svg class="ok" viewBox="0 0 18 18"><path d="m3.5 9.5 3.7 3.7 7.3-8"/></svg>
+      </span>
+      <span class="copy-text" aria-live="polite">Copy email</span>
+    </button>
+    <div class="contact-links">
+      <a href="https://github.com/Pranay-KC10" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://orcid.org/0009-0000-4915-3233" target="_blank" rel="noopener">ORCID</a>
+      <a href="KC_Pranay_CV.pdf" target="_blank" rel="noopener">CV</a>
     </div>
   </div>
 </section>
+</main>
 
-<!-- FOOTER -->
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <div>© 2026 Pranay KC — Robotics &amp; Controls Engineer</div>
-    <div style="display:flex; gap:22px;">
-      <a href="https://github.com/Pranay-KC10" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/pranay-raj-kc" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://mail.google.com/mail/?view=cm&to=pranayrajkc@gmail.com" target="_blank" rel="noopener">Email</a>
-    </div>
-  </div>
-</footer>
+<footer class="wrap foot">© 2026 Pranay KC</footer>
 
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<!-- project details, opened by the Details buttons -->
+<dialog class="sheet" id="sheet-drone" aria-labelledby="sheet-drone-t">
+  <button type="button" class="sheet-x" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14"/></svg></button>
+  <h2 id="sheet-drone-t">Signal mapping drone</h2>
+  <p>Most coverage data comes from phones that already have signal. This aircraft flies its own path and measures the air directly, then the ground station turns the readings into a 3D map.</p>
+  <dl>
+    <div><dt>My role</dt><dd>Software and mechanical lead on a team of 7</dd></div>
+    <div><dt>Aircraft</dt><dd>3D-printed VTOL with four lift motors and a pusher</dd></div>
+    <div><dt>Control</dt><dd>STM32 board, ArduPilot, LoRa and Wi-Fi links</dd></div>
+    <div><dt>Sensing</dt><dd>Signal receiver tagged by GPS, plus 60–64&nbsp;GHz radar</dd></div>
+    <div><dt>Status</dt><dd>Being built since February 2026</dd></div>
+  </dl>
+</dialog>
+<dialog class="sheet" id="sheet-robot" aria-labelledby="sheet-robot-t">
+  <button type="button" class="sheet-x" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14"/></svg></button>
+  <h2 id="sheet-robot-t">RF mapping robot</h2>
+  <p>It balances on two wheels, sweeps the room, and draws a heatmap of Wi-Fi strength. Then it drives toward the weakest spots.</p>
+  <dl>
+    <div><dt>Control</dt><dd>ESP32 in C, under 2° of tilt error</dd></div>
+    <div><dt>Antenna</dt><dd>My own 2.45&nbsp;GHz PIFA, −41&nbsp;dB return loss</dd></div>
+    <div><dt>Path</dt><dd>Back-and-forth sweep, A* around obstacles</dd></div>
+    <div><dt>Shown at</dt><dd>IEEE AP-S poster competition, NJIT, October 2025</dd></div>
+  </dl>
+  <a class="btn btn-ghost" href="assets/docs/rf-robot-poster.pdf" target="_blank" rel="noopener">Poster PDF</a>
+</dialog>
+<dialog class="sheet" id="sheet-camera" aria-labelledby="sheet-camera-t">
+  <button type="button" class="sheet-x" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14"/></svg></button>
+  <h2 id="sheet-camera-t">Object-tracking camera</h2>
+  <p>OpenCV finds the target in every frame. Its distance from the centre drives two servos until the target is back in the middle.</p>
+  <dl>
+    <div><dt>Hardware</dt><dd>Raspberry Pi 5, IMX708 camera, two servos</dd></div>
+    <div><dt>Control</dt><dd>Proportional loop with a low-pass filter against jitter</dd></div>
+    <div><dt>Safety</dt><dd>Speed and angle limits protect the mount</dd></div>
+    <div><dt>Status</dt><dd>Working prototype, 2025</dd></div>
+  </dl>
+</dialog>
+<dialog class="sheet" id="sheet-chess" aria-labelledby="sheet-chess-t">
+  <button type="button" class="sheet-x" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14"/></svg></button>
+  <h2 id="sheet-chess-t">Smart chessboard</h2>
+  <p>The board powers one row at a time and reads eight columns, which gives an 8&nbsp;×&nbsp;8 matrix of ones and zeros. New matrix minus old is −1 where a piece left and +1 where it landed.</p>
+  <dl>
+    <div><dt>My role</dt><dd>Hardware and firmware</dd></div>
+    <div><dt>Reading</dt><dd>ESP32 scans aluminium strips under the squares</dd></div>
+    <div><dt>Thinking</dt><dd>Stockfish on a Raspberry Pi 5 suggests the next move</dd></div>
+    <div><dt>Built at</dt><dd>MakeNJIT hackathon, 2026</dd></div>
+  </dl>
+</dialog>
 
-<!-- Tweaks panel mount -->
-<div id="tweaks-root"></div>
-<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
-<script src="js/tweaks-panel.js"></script>
-<script>
-const h = React.createElement;
-
-const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "theme": "light",
-  "palette": "Slate",
-  "headlineStyle": "serif"
-}/*EDITMODE-END*/;
-
-// neutral hue (nh), accent hue (aH), accent chroma (aC)
-const PALETTES = {
-  Slate:  { nh: 255, aH: 248, aC: 0.085 },
-  Ink:    { nh: 262, aH: 262, aC: 0.018 },
-  Clay:   { nh: 70,  aH: 47,  aC: 0.105 },
-  Forest: { nh: 150, aH: 152, aC: 0.082 },
-  Plum:   { nh: 305, aH: 300, aC: 0.095 },
-  Azure:  { nh: 255, aH: 256, aC: 0.135 },
-};
-
-function ok(l, c, hue, a){ return a == null ? `oklch(${l} ${c} ${hue})` : `oklch(${l} ${c} ${hue} / ${a})`; }
-
-function buildPalette(p, dark){
-  const { nh, aH, aC } = p;
-  if(!dark){
-    return {
-      '--bg': ok(0.984, 0.004, nh), '--surface': ok(0.964, 0.006, nh),
-      '--ink': ok(0.21, 0.014, nh), '--muted': ok(0.50, 0.012, nh), '--faint': ok(0.66, 0.010, nh),
-      '--line': ok(0.21, 0.014, nh, 0.13), '--line-strong': ok(0.21, 0.014, nh, 0.26),
-      '--card': ok(0.998, 0.003, nh),
-      '--accent': ok(0.52, aC, aH), '--accent-ink': ok(0.46, Math.min(aC + 0.008, 0.2), aH),
-    };
-  }
-  return {
-    '--bg': ok(0.185, 0.012, nh), '--surface': ok(0.225, 0.014, nh),
-    '--ink': ok(0.95, 0.006, nh), '--muted': ok(0.70, 0.012, nh), '--faint': ok(0.55, 0.012, nh),
-    '--line': ok(0.95, 0.006, nh, 0.14), '--line-strong': ok(0.95, 0.006, nh, 0.28),
-    '--card': ok(0.225, 0.014, nh),
-    '--accent': ok(0.74, aC * 0.92, aH), '--accent-ink': ok(0.80, aC * 0.82, aH),
-  };
-}
-
-function TweaksApp(){
-  const [t, setTweak] = useTweaks({
-    ...TWEAK_DEFAULTS,
-    theme: localStorage.getItem('pkc-theme') || TWEAK_DEFAULTS.theme,
-    palette: localStorage.getItem('pkc-palette') || TWEAK_DEFAULTS.palette,
-  });
-  // Keep in sync with the nav toggle button
-  React.useEffect(()=>{
-    const handler = (e) => setTweak('theme', e.detail);
-    window.addEventListener('pkc-theme-toggle', handler);
-    return () => window.removeEventListener('pkc-theme-toggle', handler);
-  }, [setTweak]);
-  React.useEffect(()=>{
-    const root = document.documentElement;
-    const dark = t.theme === 'dark';
-    root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    const vars = buildPalette(PALETTES[t.palette] || PALETTES.Slate, dark);
-    Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
-    root.style.setProperty('--serif', t.headlineStyle === 'serif'
-      ? '"Newsreader", Georgia, serif'
-      : '"Helvetica Neue", Helvetica, Arial, sans-serif');
-    document.querySelectorAll('.hero-role, .about-lead em').forEach(el=>{
-      el.style.fontStyle = t.headlineStyle === 'serif' ? 'italic' : 'normal';
-    });
-    // Persist across pages + sync toggle button icon
-    localStorage.setItem('pkc-theme', t.theme);
-    localStorage.setItem('pkc-palette', t.palette || 'Slate');
-    const btn = document.getElementById('themeBtn');
-    if (btn) btn.textContent = dark ? '\u2600' : '\u263e';
-  }, [t.theme, t.palette, t.headlineStyle]);
-
-  return h(TweaksPanel, { title: 'Tweaks' },
-    h(TweakSection, { label: 'Palette' }),
-    h('div', { style: { display:'flex', flexWrap:'wrap', gap:'8px', padding:'2px 0 6px' } },
-      Object.entries(PALETTES).map(([name, p]) => {
-        const sel = (t.palette || 'Slate') === name;
-        return h('button', {
-          key: name,
-          onClick: () => setTweak('palette', name),
-          title: name,
-          style: {
-            display:'flex', alignItems:'center', gap:'8px', padding:'7px 11px', borderRadius:'9px',
-            border: sel ? '1px solid '+ok(0.55,p.aC,p.aH) : '1px solid rgba(140,140,150,0.28)',
-            boxShadow: sel ? '0 0 0 2px '+ok(0.55,p.aC,p.aH,0.28) : 'none',
-            background: ok(0.972,0.006,p.nh), cursor:'pointer', minWidth:'82px'
-          }
-        },
-          h('span', { style: {
-            width:'14px', height:'14px', borderRadius:'50%', flexShrink:0,
-            background: ok(0.55,p.aC,p.aH), boxShadow:'0 0 0 1px rgba(0,0,0,0.12)'
-          } }),
-          h('span', { style: {
-            fontSize:'12px', fontFamily:'ui-monospace, monospace', color: ok(0.24,0.014,p.nh)
-          } }, name)
-        );
-      })
-    ),
-    h(TweakSection, { label: 'Theme' }),
-    h(TweakRadio, { label: 'Mode', value: t.theme, options: ['light','dark'],
-                    onChange: (v) => setTweak('theme', v) }),
-    h(TweakSection, { label: 'Type' }),
-    h(TweakRadio, { label: 'Accent type', value: t.headlineStyle, options: ['sans','serif'],
-                    onChange: (v) => setTweak('headlineStyle', v) })
-  );
-}
-ReactDOM.createRoot(document.getElementById('tweaks-root')).render(h(TweaksApp, null));
-</script>
-
-<script>
-// scroll reveal
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-},{ threshold:0.12, rootMargin:'0px 0px -8% 0px' });
-document.querySelectorAll('.reveal').forEach((el,i)=>{
-  el.style.transitionDelay = (Math.min(i%4,3)*60)+'ms';
-  io.observe(el);
-});
-
-// theme toggle — syncs PKCTheme + the tweaks panel React state via custom event
-function toggleIndexTheme() {
-  const next = PKCTheme.get() === 'dark' ? 'light' : 'dark';
-  PKCTheme.set(next);
-  window.dispatchEvent(new CustomEvent('pkc-theme-toggle', { detail: next }));
-}
-
-// skills accordion — mobile only
-if(window.matchMedia('(max-width:640px)').matches){
-  document.querySelectorAll('.skill-col h4').forEach(h4 => {
-    h4.addEventListener('click', () => h4.closest('.skill-col').classList.toggle('sk-open'));
-  });
-}
-
-// project card videos
-const isTouch = window.matchMedia('(hover:none)').matches;
-if(isTouch){
-  // Mobile: autoplay when card scrolls into view
-  const vidObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      const vid = e.target.querySelector('.proj-vid');
-      if(!vid) return;
-      vid.muted = true;
-      if(e.isIntersecting) vid.play().catch(()=>{});
-      else { vid.pause(); vid.currentTime = 0; }
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('.proj').forEach(card => vidObs.observe(card));
-} else {
-  // Desktop: hover to play
-  document.querySelectorAll('.proj').forEach(card => {
-    const vid = card.querySelector('.proj-vid');
-    if(!vid) return;
-    card.addEventListener('mouseenter', () => vid.play());
-    card.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
-  });
-}
-
-// mobile nav
-const burger = document.getElementById('navBurger');
-const nav    = document.querySelector('.nav');
-burger.addEventListener('click', () => {
-  nav.classList.toggle('mobile-open');
-  burger.classList.toggle('open');
-});
-document.querySelectorAll('#navLinks a').forEach(l =>
-  l.addEventListener('click', () => {
-    nav.classList.remove('mobile-open');
-    burger.classList.remove('open');
-  })
-);
-</script>
+<dialog id="viewer" aria-label="Photo"><img alt="" /><p></p><button type="button" class="btn btn-primary">Close</button></dialog>
 </body>
 </html>
